@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분산투자, 몇 종목부터 효과가 있을까 — 상관계수·집중위험 계산 | 주식하는 개구리 계산기</title>
+<meta name="description" content="분산투자 효과를 종목 수·상관계수·허핀달 지수(HHI)로 계산합니다. 30% 변동성 종목을 10개 담으면 왜 9.5%가 되는지, 같은 섹터 ETF를 여러 개 사는 것이 왜 분산이 아닌지 숫자로 설명합니다.">
+<meta name="keywords" content="분산투자, 상관계수, 포트폴리오 변동성, 허핀달 지수, HHI, 집중 위험, 리밸런싱, 섹터 쏠림">
+<meta name="author" content="주식하는 개구리 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="cdb28886cc67b8325db51e7ed2cb076ad8123aeb">
+<meta name="naver-site-verification" content="ad395d8f5a244191d970977240f0743daef43cdb">
+<link rel="canonical" href="https://ant-econ.github.io/portfolio-diversification-guide.html">
+<link rel="alternate" type="application/rss+xml" title="주식하는 개구리 계산기 RSS" href="https://ant-econ.github.io/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="주식하는 개구리 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="분산투자, 몇 종목부터 효과가 있을까">
+<meta property="og:description" content="종목 수를 늘리면 변동성이 얼마나 줄어드는지, 상관계수와 허핀달 지수(HHI)로 집중 위험을 숫자로 확인하고 리밸런싱 기준까지 정리했습니다.">
+<meta property="og:url" content="https://ant-econ.github.io/portfolio-diversification-guide.html">
+<meta property="og:image" content="https://ant-econ.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="분산투자, 몇 종목부터 효과가 있을까">
+<meta name="twitter:description" content="종목 수를 늘리면 변동성이 얼마나 줄어드는지, 상관계수와 허핀달 지수(HHI)로 집중 위험을 숫자로 확인하고 리밸런싱 기준까지 정리했습니다.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261204">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "분산투자, 몇 종목부터 효과가 있을까",
+   "description": "분산투자 효과를 종목 수·상관계수·허핀달 지수(HHI)로 계산합니다. 30% 변동성 종목을 10개 담으면 왜 9.5%가 되는지, 같은 섹터 ETF를 여러 개 사는 것이 왜 분산이 아닌지 숫자로 설명합니다.",
+   "url": "https://ant-econ.github.io/portfolio-diversification-guide.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ant-econ.github.io/portfolio-diversification-guide.html"
+   },
+   "inLanguage": "ko-KR",
+   "datePublished": "2026-12-04T09:00:00+09:00",
+   "dateModified": "2026-12-04T09:00:00+09:00",
+   "author": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/about.html"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ant-econ.github.io/assets/og.png"
+    }
+   },
+   "image": "https://ant-econ.github.io/assets/og.png",
+   "articleSection": "📊 분산·위험",
+   "keywords": "분산투자, 상관계수, 포트폴리오 변동성, 허핀달 지수, HHI, 집중 위험, 리밸런싱, 섹터 쏠림"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "계산기 홈",
+     "item": "https://ant-econ.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "가이드",
+     "item": "https://ant-econ.github.io/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "분산투자와 집중 위험",
+     "item": "https://ant-econ.github.io/portfolio-diversification-guide.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "몇 종목을 담아야 분산이 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "정해진 수는 없지만, 무작위로 고른 종목이라면 10~20종목에서 개별 종목 위험이 대부분 줄어듭니다. 변동성 30%인 종목을 무작위로 10개 담으면 이론상 약 9.5%까지 내려가고, 20개면 6.7%입니다. 다만 같은 업종·같은 국가 종목을 담으면 상관계수가 높아 종목 수만으로는 줄지 않습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ETF를 여러 개 사면 분산투자인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "겹치는 종목이 많으면 아닙니다. S&P500 ETF와 나스닥100 ETF를 함께 담으면 상위 기술주가 양쪽에 겹쳐 실제 집중도는 생각보다 높습니다. ETF 이름이 아니라 구성 종목과 비중을 확인하고, 겹치는 비중을 합쳐서 판단해야 합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "허핀달 지수(HHI)는 어떻게 읽나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "각 종목 비중을 제곱해 더한 뒤 10,000을 곱합니다. 한 종목 100%면 10,000, 균등하게 10종목이면 1,000입니다. 숫자가 클수록 한 종목에 쏠려 있다는 뜻입니다. 상위 3종목이 60%를 차지하면 HHI는 약 1,629로, 균등 6종목(1,667)과 비슷한 수준의 집중입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "리밸런싱은 얼마나 자주 해야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "정기적으로 1년에 한 번 하거나, 목표 비중에서 5%p 이상 벗어날 때 하는 방법이 흔합니다. 자주 하면 거래비용과 세금이 늘고, 너무 드물면 위험이 커집니다. 해외주식은 매도 시 22% 양도세가 발생할 수 있으므로, 매도 없이 신규 납입금으로 비중을 맞추는 방법도 함께 고려하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "분산하면 손실이 줄어드나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "개별 기업의 사고는 줄지만 시장 전체가 하락할 때는 같이 떨어집니다. 2008년 금융위기나 2020년 3월처럼 모든 자산이 동시에 하락하는 국면에서는 분산 효과가 일시적으로 사라집니다. 분산은 '손실을 없애는' 방법이 아니라 '한 곳에 몰려 큰 손실을 내는 일을 줄이는' 방법입니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5969786760477948" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="frog" src="assets/frog-mascot.png" alt="" width="26" height="26"> 주식하는 개구리 계산기</a>
+    <nav class="top">
+      <a href="index.html">계산기 홈</a>
+      <a href="market-replay.html">🎮 트레이딩 게임</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="us-stock-tax-guide.html">미국주식 세금</a>
+      <a href="dividend-health-insurance.html">배당·건보</a>
+      <a href="isa-pension-tax.html">ISA·연금</a>
+      <a href="guides.html" class="on">📚 가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="themebtn" id="themebtn" aria-label="화면 테마 바꾸기" title="다크/라이트 전환">☾</button>
+  </div>
+</header>
+
+<main class="wrap narrow doc">
+<nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">계산기 홈</a><span>›</span><a href="guides.html">가이드</a><span>›</span>분산투자와 집중 위험</nav>
+<section class="pagehead">
+  <div class="crumbtab">📊 분산·위험</div>
+  <h1>분산투자, <em>몇 종목</em>부터 효과가 있을까</h1>
+  <p class="lede">분산은 종목 수를 늘리는 일이 아니라 서로 같이 움직이지 않는 자산을 섞는 일입니다. 변동성·상관계수·집중도(HHI)를 숫자로 계산해 '내 포트폴리오가 진짜 분산됐는지' 확인하는 방법을 정리했습니다.</p>
+</section>
+
+<article class="card prose">
+  <p class="meta">2026년 12월 4일 · 약 11분 · 주식하는 개구리 계산기 편집팀</p>
+  <p>“주식을 10개 담으면 분산투자”라는 말은 절반만 맞습니다. 서로 다른 업종의 10개 종목과, 같은 반도체 업종 10개 종목은 종목 수가 같아도 위험이 전혀 다릅니다. 분산의 핵심은 <strong>종목 수</strong>가 아니라 <strong>같이 움직이지 않는 정도</strong>입니다. 이 글에서는 변동성, 상관계수, 집중도 지표를 이용해 내 포트폴리오가 실제로 분산됐는지 계산하는 방법을 정리합니다.</p>
+
+  <h2 id="myth">종목 수만 늘리면 왜 안 되나</h2>
+  <p>개별 종목의 위험은 두 가지로 나뉩니다. 그 기업만의 위험(실적 부진, 소송, 공장 화재)과 시장 전체의 위험(금리, 경기, 환율)입니다. 종목을 늘리면 <strong>기업 고유 위험</strong>은 줄지만 <strong>시장 공통 위험</strong>은 줄지 않습니다. 그래서 아무리 많이 담아도 변동성이 0에 가까워지지는 않습니다.</p>
+  <p>개별 종목 변동성이 30%이고 그중 20%가 시장 공통 위험이라고 가정해 보겠습니다. 종목 수에 따른 이론적 변동성은 다음과 같습니다.</p>
+  <table>
+    <tr><th>종목 수</th><th class="num">고유 위험만 줄였을 때</th><th class="num">시장 위험 20% 포함</th><th class="num">줄어든 폭</th></tr>
+    <tr><td>1개</td><td class="num">30.0%</td><td class="num">30.0%</td><td class="num">—</td></tr>
+    <tr><td>2개</td><td class="num">21.2%</td><td class="num">25.5%</td><td class="num">-4.5%p</td></tr>
+    <tr><td>5개</td><td class="num">13.4%</td><td class="num">22.4%</td><td class="num">-7.6%p</td></tr>
+    <tr><td>10개</td><td class="num">9.5%</td><td class="num">21.2%</td><td class="num">-8.8%p</td></tr>
+    <tr><td>20개</td><td class="num">6.7%</td><td class="num">20.6%</td><td class="num">-9.4%p</td></tr>
+    <tr><td>50개</td><td class="num">4.2%</td><td class="num">20.2%</td><td class="num">-9.8%p</td></tr>
+  </table>
+  <p>5개에서 10개로 늘릴 때는 1.2%p 줄지만, 20개에서 50개로 늘릴 때는 0.4%p밖에 줄지 않습니다. <strong>10~20종목이면 개별 기업 위험은 대부분 정리</strong>되고, 그 뒤로는 시장 위험만 남습니다. 종목 수를 더 늘리는 것보다 자산군을 넓히는 일이 다음 단계입니다.</p>
+
+  <h2 id="corr">상관계수 — 같이 움직이는 정도</h2>
+  <p>상관계수(ρ)는 -1에서 +1 사이입니다. +1이면 완전히 같이 움직이고, 0이면 무관하며, -1이면 정반대로 움직입니다. 변동성 20%인 두 자산을 50:50으로 담았을 때 포트폴리오 변동성은 상관계수에 따라 이렇게 달라집니다.</p>
+  <table>
+    <tr><th>상관계수</th><th class="num">포트폴리오 변동성</th><th>의미</th></tr>
+    <tr><td>+1.0</td><td class="num">20.0%</td><td>분산 효과 없음</td></tr>
+    <tr><td>+0.5</td><td class="num">17.3%</td><td>조금 줄어듦</td></tr>
+    <tr><td>0</td><td class="num">14.1%</td><td>√2분의 1로 감소</td></tr>
+    <tr><td>-0.5</td><td class="num">10.0%</td><td>절반으로 감소</td></tr>
+    <tr><td>-1.0</td><td class="num">0%</td><td>이론상 완전 상쇄</td></tr>
+  </table>
+  <p>공식은 <strong>σp² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂</strong>입니다. 상관계수가 낮을수록 같은 기대수익에서 위험이 줄어듭니다. 이것이 분산투자를 “공짜 점심”이라고 부르는 이유입니다. 다만 실제 시장에서 -1에 가까운 조합은 드물고, 위기 때는 상관계수가 급격히 1에 가까워집니다. 평소에 낮던 상관관계가 하락장에서 높아지는 현상을 <strong>상관관계의 붕괴</strong>라고 합니다.</p>
+  <ul>
+    <li><strong>주식–채권</strong> — 금리와 경기 국면에 따라 달라지며, 2022년처럼 함께 하락하는 해도 있습니다.</li>
+    <li><strong>미국–한국 주식</strong> — 장기 상관관계가 높은 편이라 국가만 나눠도 분산 효과는 제한적입니다.</li>
+    <li><strong>성장주–가치주</strong> — 금리 방향에 반대로 반응하는 경향이 있어 중간 정도의 분산 효과가 있습니다.</li>
+    <li><strong>달러–원화 자산</strong> — 환율이 원화 자산과 반대로 움직이는 경우가 많아 원화 기준 변동성을 키우기도, 줄이기도 합니다.</li>
+  </ul>
+
+  <h2 id="hhi">집중도 — 허핀달 지수(HHI)</h2>
+  <p>내 포트폴리오가 한 곳에 얼마나 쏠렸는지는 <strong>각종목 비중을 제곱해 더한 값</strong>으로 측정합니다. 여기에 10,000을 곱한 것이 허핀달-허시먼 지수(HHI)입니다. 한 종목 100%면 10,000, 균등하게 10종목이면 1,000입니다.</p>
+  <table>
+    <tr><th>구성</th><th class="num">HHI</th><th class="num">실효 종목 수</th></tr>
+    <tr><td>1종목 100%</td><td class="num">10,000</td><td class="num">1.0</td></tr>
+    <tr><td>2종목 균등</td><td class="num">5,000</td><td class="num">2.0</td></tr>
+    <tr><td>5종목 균등</td><td class="num">2,000</td><td class="num">5.0</td></tr>
+    <tr><td>10종목 균등</td><td class="num">1,000</td><td class="num">10.0</td></tr>
+    <tr><td>상위 3종목 60% + 7종목 40%</td><td class="num">1,629</td><td class="num">6.1</td></tr>
+  </table>
+  <p>마지막 줄이 중요합니다. 종목은 10개지만 실효 종목 수는 6.1개로, 균등하게 담은 6종목과 비슷한 집중도입니다. <a href="portfolio-check.html">포트폴리오 진단기</a>는 이 HHI를 계산해 0~100점으로 보여 주고, 상위 종목과 섹터 쏠림을 함께 표시합니다.</p>
+
+  <h2 id="sector">섹터 쏠림은 종목 수로 보이지 않는다</h2>
+  <p>삼성전자, SK하이닉스, 엔비디아, TSMC를 각각 10%씩 담았다면 종목은 4개지만 실질적으로는 반도체 40% 포트폴리오입니다. 반도체 사이클이 꺾이면 네 종목이 같이 움직입니다. ETF도 마찬가지입니다. S&P500 ETF와 나스닥100 ETF를 함께 담으면 상위 기술주가 겹쳐 실제 기술주 비중은 두 ETF의 합보다 큽니다. 겹치는 종목의 비중을 합쳐서 보는 것이 정확합니다.</p>
+  <div class="callout warn">
+    <p><b>“ETF 5개”가 분산이 아닌 경우</b> — 국내 대형주 ETF, 미국 S&P500 ETF, 나스닥100 ETF, 반도체 ETF, AI ETF를 담으면 이름은 5개지만 상위 기술주가 겹칩니다. ETF를 고를 때는 이름보다 <strong>구성 종목 상위 10개의 합계 비중</strong>을 확인하세요. 50%를 넘으면 사실상 그 10개에 투자하는 것입니다.</p>
+  </div>
+
+  <h2 id="rebalance">리밸런싱 — 분산을 유지하는 행동</h2>
+  <p>분산은 한 번 맞춰서 끝나지 않습니다. 주식이 오르면 비중이 커지고, 어느새 원래 계획보다 공격적인 포트폴리오가 됩니다. 60:40 포트폴리오 1,000만 원에서 주식이 20% 하락하면 주식 480만 원, 채권 400만 원이 되어 비중은 54.5:45.5로 바뀝니다. 목표를 지키려면 채권 48만 원을 팔아 주식 48만 원을 사서 다시 60:40(528:352)으로 맞춥니다.</p>
+  <ul>
+    <li><strong>정기 리밸런싱</strong> — 연 1회, 같은 날짜에 맞춥니다. 단순하고 거래가 적습니다.</li>
+    <li><strong>밴드 리밸런싱</strong> — 목표 비중에서 ±5%p 벗어날 때 실행합니다. 시장 변화에 더 민첩합니다.</li>
+    <li><strong>현금 흐름 활용</strong> — 매도 없이 신규 납입금을 비중이 낮은 자산에 넣어 세금과 수수료를 아낍니다.</li>
+  </ul>
+  <p>해외주식은 매도 시 양도소득세 22%가 발생할 수 있으므로, 리밸런싱도 세후 기준으로 판단해야 합니다. 절세 계좌 안에서는 매매차익 과세가 이연되므로 리밸런싱 비용이 상대적으로 작습니다.</p>
+
+  <h2 id="limits">분산이 막지 못하는 위험</h2>
+  <table>
+    <tr><th>위험</th><th>설명</th><th>대응</th></tr>
+    <tr><td>시장 위험</td><td>모든 주식이 함께 하락</td><td>현금·채권 비중, 장기 기간</td></tr>
+    <tr><td>환율 위험</td><td>원화 강세 시 해외자산 원화 평가액 하락</td><td>환헤지 상품, 통화 분산</td></tr>
+    <tr><td>유동성 위험</td><td>급할 때 못 파는 자산</td><td>비상금 분리, 거래량 확인</td></tr>
+    <tr><td>꼬리 위험</td><td>역사에 없던 급격한 사건</td><td>레버리지 축소, 현금 확보</td></tr>
+  </table>
+  <p>분산은 손실을 없애는 방법이 아니라 <strong>한 곳에 몰려 큰 손실을 내는 일을 줄이는 방법</strong>입니다. 그래서 “몇 종목”보다 “서로 다른 무엇을 담았나”가 먼저이고, 그다음이 비중과 리밸런싱입니다.</p>
+
+  <h2 id="check">내 포트폴리오 점검 순서</h2>
+  <ol>
+    <li><strong>상위 3종목 비중</strong>을 확인합니다. 60%를 넘으면 HHI가 1,600을 넘어 균등 6종목 수준의 집중입니다.</li>
+    <li><strong>섹터 비중</strong>을 합산합니다. 같은 산업 종목과 ETF를 겹쳐 담지 않았는지 봅니다.</li>
+    <li><strong>자산군</strong>을 확인합니다. 주식·채권·현금·대체자산이 실제로 섞여 있는지 봅니다.</li>
+    <li><strong>리밸런싱 규칙</strong>을 정합니다. 날짜와 밴드, 매도 없이 맞추는 방법을 미리 정해 둡니다.</li>
+  </ol>
+
+  <h2 id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary>몇 종목을 담아야 분산이 되나요?</summary><p>정해진 수는 없지만, 무작위로 고른 종목이라면 10~20종목에서 개별 종목 위험이 대부분 줄어듭니다. 변동성 30%인 종목을 무작위로 10개 담으면 이론상 약 9.5%까지 내려가고, 20개면 6.7%입니다. 다만 같은 업종·같은 국가 종목을 담으면 상관계수가 높아 종목 수만으로는 줄지 않습니다.</p></details>
+  <details class="faq"><summary>ETF를 여러 개 사면 분산투자인가요?</summary><p>겹치는 종목이 많으면 아닙니다. S&P500 ETF와 나스닥100 ETF를 함께 담으면 상위 기술주가 양쪽에 겹쳐 실제 집중도는 생각보다 높습니다. ETF 이름이 아니라 구성 종목과 비중을 확인하고, 겹치는 비중을 합쳐서 판단해야 합니다.</p></details>
+  <details class="faq"><summary>허핀달 지수(HHI)는 어떻게 읽나요?</summary><p>각 종목 비중을 제곱해 더한 뒤 10,000을 곱합니다. 한 종목 100%면 10,000, 균등하게 10종목이면 1,000입니다. 숫자가 클수록 한 종목에 쏠려 있다는 뜻입니다. 상위 3종목이 60%를 차지하면 HHI는 약 1,629로, 균등 6종목(1,667)과 비슷한 수준의 집중입니다.</p></details>
+  <details class="faq"><summary>리밸런싱은 얼마나 자주 해야 하나요?</summary><p>정기적으로 1년에 한 번 하거나, 목표 비중에서 5%p 이상 벗어날 때 하는 방법이 흔합니다. 자주 하면 거래비용과 세금이 늘고, 너무 드물면 위험이 커집니다. 해외주식은 매도 시 22% 양도세가 발생할 수 있으므로, 매도 없이 신규 납입금으로 비중을 맞추는 방법도 함께 고려하세요.</p></details>
+  <details class="faq"><summary>분산하면 손실이 줄어드나요?</summary><p>개별 기업의 사고는 줄지만 시장 전체가 하락할 때는 같이 떨어집니다. 2008년 금융위기나 2020년 3월처럼 모든 자산이 동시에 하락하는 국면에서는 분산 효과가 일시적으로 사라집니다. 분산은 '손실을 없애는' 방법이 아니라 '한 곳에 몰려 큰 손실을 내는 일을 줄이는' 방법입니다.</p></details>
+  <p class="mini" style="margin-top:22px">변동성·상관계수는 과거 가격으로 계산한 추정치이며 미래 위험을 보장하지 않습니다. 예시의 30% 변동성은 설명을 위한 가정값입니다. 기준: 2026년 12월.</p>
+</article>
+
+<section class="related">
+  <h2>함께 읽으면 좋은 글</h2>
+  <p class="mini">계산기로 직접 숫자를 넣어 보면 이해가 빨라집니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+  <div class="calgrid">
+      <a class="calcard" href="portfolio-check.html">
+        <div class="ic">📊</div>
+        <h3>AI 포트폴리오 진단기</h3>
+        <p>종목과 비중을 넣으면 HHI 분산도, 가중 PER·PBR·PSR, 섹터 치중도와 변동성을 0~100점으로 진단합니다.</p>
+        <span class="tag">📊 내 포트폴리오 진단 →</span>
+      </a>
+      <a class="calcard" href="valuation-multiple-guide.html">
+        <div class="ic">🔍</div>
+        <h3>PER·PBR·PSR 읽는 법</h3>
+        <p>진단 결과에 나오는 밸류에이션 배수가 어떤 뜻인지, 업종별로 왜 기준이 다른지 정리했습니다.</p>
+        <span class="tag">🔍 밸류에이션 가이드 →</span>
+      </a>
+      <a class="calcard" href="sp500-vs-nasdaq100.html">
+        <div class="ic">📈</div>
+        <h3>S&P500 vs 나스닥100</h3>
+        <p>두 지수의 집중도와 최대 낙폭을 비교해 지수 선택이 분산에 어떤 영향을 주는지 확인하세요.</p>
+        <span class="tag">📈 지수 비교 →</span>
+      </a>
+      <a class="calcard" href="avg-price-water.html">
+        <div class="ic">📉</div>
+        <h3>물타기·평단가 계산기</h3>
+        <p>한 종목에 추가로 넣을 때 비중이 얼마나 커지는지 계산해 집중 위험을 점검할 수 있습니다.</p>
+        <span class="tag">📉 평단가 계산 →</span>
+      </a>
+  </div>
+</section>
+<a class="backlink" href="guides.html">← 가이드 전체 목록</a>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fnav">
+      <a href="index.html">계산기 홈</a>
+      <a href="guides.html">📚 가이드·칼럼</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="market-replay.html">🎮 어제 장 트레이딩 게임</a>
+      <a href="voc-400.html">🏛 VOC 400년 시뮬레이터</a>
+    </div>
+    <div class="fnav">
+      <a href="us-stock-tax-guide.html">미국주식 양도세</a>
+      <a href="dividend-health-insurance.html">배당소득세·건보료</a>
+      <a href="sp500-vs-nasdaq100.html">S&amp;P500 vs 나스닥100</a>
+      <a href="isa-pension-tax.html">ISA·연금저축</a>
+      <a href="fx-breakeven.html">환율·손익분기</a>
+      <a href="avg-price-water.html">물타기·평단가</a>
+      <a href="etf-fee-drag.html">국내 vs 미국 ETF</a>
+    </div>
+    <div class="fnav">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관·면책</a>
+      <a href="rss.xml">RSS</a>
+    </div>
+    <p class="fine">주식하는 개구리 계산기는 2026년 기준 세법을 바탕으로 한 참고용 정보·계산 도구입니다. 실제 세액·보험료는 개인별 소득·재산·환율·금융사 처리에 따라 달라질 수 있으며, 세무·투자 판단의 최종 책임은 이용자에게 있습니다. © 2026 주식하는 개구리 계산기.</p>
+  </div>
+</footer>
+<script src="assets/kit.js"></script>
+<script>KIT.theme();</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환율이 오르면 무조건 이득일까 — 해외투자 실질 수익률 계산 | 주식하는 개구리 계산기</title>
+<meta name="description" content="해외투자 수익률은 주가와 환율의 곱입니다. 주가 +10%에 환율이 -8%면 원화 수익은 1.2%로 줄어듭니다. 환전 스프레드, 환헤지 ETF의 비용, 양도세 환산 기준까지 숫자로 정리했습니다.">
+<meta name="keywords" content="환율 투자, 해외주식 환율, 환헤지 ETF, 환노출, 환전 스프레드, 원화 수익률, 달러 투자, 환율 손익분기">
+<meta name="author" content="주식하는 개구리 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="cdb28886cc67b8325db51e7ed2cb076ad8123aeb">
+<meta name="naver-site-verification" content="ad395d8f5a244191d970977240f0743daef43cdb">
+<link rel="canonical" href="https://ant-econ.github.io/exchange-rate-guide.html">
+<link rel="alternate" type="application/rss+xml" title="주식하는 개구리 계산기 RSS" href="https://ant-econ.github.io/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="주식하는 개구리 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="환율이 오르면 무조건 이득일까 — 해외투자 수익률">
+<meta property="og:description" content="주가 수익률과 환율 변동을 곱해 원화 기준 실질 수익률을 계산하고, 환전 스프레드·환헤지 ETF·양도세 환산까지 정리했습니다.">
+<meta property="og:url" content="https://ant-econ.github.io/exchange-rate-guide.html">
+<meta property="og:image" content="https://ant-econ.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="환율이 오르면 무조건 이득일까 — 해외투자 수익률">
+<meta name="twitter:description" content="주가 수익률과 환율 변동을 곱해 원화 기준 실질 수익률을 계산하고, 환전 스프레드·환헤지 ETF·양도세 환산까지 정리했습니다.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261204">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "환율이 오르면 무조건 이득일까",
+   "description": "해외투자 수익률은 주가와 환율의 곱입니다. 주가 +10%에 환율이 -8%면 원화 수익은 1.2%로 줄어듭니다. 환전 스프레드, 환헤지 ETF의 비용, 양도세 환산 기준까지 숫자로 정리했습니다.",
+   "url": "https://ant-econ.github.io/exchange-rate-guide.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ant-econ.github.io/exchange-rate-guide.html"
+   },
+   "inLanguage": "ko-KR",
+   "datePublished": "2026-12-04T09:00:00+09:00",
+   "dateModified": "2026-12-04T09:00:00+09:00",
+   "author": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/about.html"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ant-econ.github.io/assets/og.png"
+    }
+   },
+   "image": "https://ant-econ.github.io/assets/og.png",
+   "articleSection": "💱 환율·해외투자",
+   "keywords": "환율 투자, 해외주식 환율, 환헤지 ETF, 환노출, 환전 스프레드, 원화 수익률, 달러 투자, 환율 손익분기"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "계산기 홈",
+     "item": "https://ant-econ.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "가이드",
+     "item": "https://ant-econ.github.io/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "환율과 해외투자 수익률",
+     "item": "https://ant-econ.github.io/exchange-rate-guide.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "환율이 오르면 해외주식이 무조건 유리한가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "보유 중이라면 원화 평가액은 늘어납니다. 하지만 살 때는 비싸게 사는 것이고, 팔아서 원화로 바꿀 때만 확정됩니다. 또 환율 상승은 보통 달러 강세·위험 회피 국면과 함께 와서 주가가 같이 떨어지는 경우가 많습니다. 반대로 원화 강세장에서는 주가가 올라도 원화 수익이 줄어듭니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "환헤지 ETF와 일반 ETF는 무엇이 다른가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "환헤지(H) ETF는 환율 변동을 선물로 상쇄해 주가 수익률만 원화로 받는 구조입니다. 원화 강세가 예상되면 유리하지만, 환율 상승 수익을 포기하고 선물 롤오버 비용(연 0.2~1% 수준)을 부담합니다. 장기 보유에서는 헤지 비용이 누적되므로 투자 기간과 환율 전망을 함께 봐야 합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "환전은 언제 하는 것이 좋나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "환율을 맞히려 하기보다 필요한 시점에 나눠 하는 편이 안전합니다. 목표 금액이 있다면 3~6개월에 걸쳐 분할 환전하고, 증권사 자동 환전·환전 우대율을 확인하세요. 은행 창구보다 증권사 환전 우대가 큰 경우가 많지만, 우대율은 이벤트에 따라 달라집니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "양도세는 어느 환율로 계산하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "취득가액과 양도가액을 각각 실제 거래일의 환율(또는 국세청 기준환율)로 원화 환산해 차익을 계산합니다. 그래서 같은 달러 수익이라도 환율에 따라 원화 과세표준이 달라집니다. 연 250만 원 기본공제는 원화 기준 합산 손익에 적용됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "달러 예금과 해외주식 중 무엇이 나은가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "목적이 다릅니다. 달러 예금은 원금 변동이 작고 이자·환차익이 과세되며, 해외주식은 기대수익과 변동성이 모두 큽니다. 단기 자금은 예금·MMF, 장기 투자 자금은 주식·ETF처럼 기간과 감내 가능한 손실로 나누는 것이 일반적입니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5969786760477948" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="frog" src="assets/frog-mascot.png" alt="" width="26" height="26"> 주식하는 개구리 계산기</a>
+    <nav class="top">
+      <a href="index.html">계산기 홈</a>
+      <a href="market-replay.html">🎮 트레이딩 게임</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="us-stock-tax-guide.html">미국주식 세금</a>
+      <a href="dividend-health-insurance.html">배당·건보</a>
+      <a href="isa-pension-tax.html">ISA·연금</a>
+      <a href="guides.html" class="on">📚 가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="themebtn" id="themebtn" aria-label="화면 테마 바꾸기" title="다크/라이트 전환">☾</button>
+  </div>
+</header>
+
+<main class="wrap narrow doc">
+<nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">계산기 홈</a><span>›</span><a href="guides.html">가이드</a><span>›</span>환율과 해외투자 수익률</nav>
+<section class="pagehead">
+  <div class="crumbtab">💱 환율·해외투자</div>
+  <h1>환율이 오르면 <em>무조건 이득</em>일까</h1>
+  <p class="lede">해외주식 수익률은 '주가 × 환율'입니다. 두 숫자가 서로 반대로 움직이면 계좌에 보이는 수익률과 실제 원화 수익이 크게 달라집니다. 환전 비용과 세금까지 넣어 계산해 봅니다.</p>
+</section>
+
+<article class="card prose">
+  <p class="meta">2026년 12월 4일 · 약 9분 · 주식하는 개구리 계산기 편집팀</p>
+  <p>해외주식 계좌를 열면 수익률이 두 개로 보입니다. 달러 기준 수익률과 원화 기준 수익률입니다. 달러로는 10% 벌었는데 원화로는 2%만 늘어난 경우가 흔합니다. 반대로 주가가 제자리여도 환율이 오르면 원화 평가액은 늘어납니다. 이 글은 <strong>주가와 환율이 곱해지는 구조</strong>를 숫자로 보여 주고, 환전 비용과 세금까지 반영해 실제 원화 수익을 계산하는 방법을 정리합니다.</p>
+
+  <h2 id="formula">수익률은 두 개의 곱이다</h2>
+  <p>해외자산의 원화 수익률은 <strong>(1 + 주가 수익률) × (1 + 환율 변동률) − 1</strong>입니다. 더하기가 아니라 곱하기라는 점이 중요합니다. 주가가 10% 오르고 환율이 5% 오르면 15%가 아니라 <strong>15.5%</strong>입니다. 주가가 10% 오르고 환율이 8% 떨어지면 2%가 아니라 <strong>1.2%</strong>입니다.</p>
+  <table>
+    <tr><th>주가 수익률</th><th>환율 변동</th><th class="num">원화 수익률</th></tr>
+    <tr><td>+10%</td><td>+15%</td><td class="num">+26.5%</td></tr>
+    <tr><td>+10%</td><td>+5%</td><td class="num">+15.5%</td></tr>
+    <tr><td>+10%</td><td>0%</td><td class="num">+10.0%</td></tr>
+    <tr><td>+10%</td><td>-8%</td><td class="num">+1.2%</td></tr>
+    <tr><td>+10%</td><td>-15%</td><td class="num">-6.5%</td></tr>
+    <tr><td>0%</td><td>+8%</td><td class="num">+8.0%</td></tr>
+    <tr><td>-10%</td><td>+8%</td><td class="num">-2.8%</td></tr>
+  </table>
+  <p>마지막 줄을 보면 주가가 10% 떨어져도 환율이 8% 오르면 손실이 -2.8%로 줄어듭니다. 반대로 주가가 10% 올라도 환율이 15% 떨어지면 원화로는 손실이 됩니다. <strong>환율은 수익률의 방향을 바꿀 수 있는 변수</strong>입니다.</p>
+
+  <h2 id="example">1만 달러로 계산해 보기</h2>
+  <p>환율 1,300원일 때 1만 달러(1,300만 원)를 투자했다고 가정합니다. 1년 뒤 주가가 10% 올라 1만 1,000달러가 되었고, 환율이 1,400원이 되었습니다.</p>
+  <table>
+    <tr><th>시점</th><th class="num">달러</th><th class="num">환율</th><th class="num">원화</th></tr>
+    <tr><td>매수</td><td class="num">10,000</td><td class="num">1,300원</td><td class="num">13,000,000원</td></tr>
+    <tr><td>매도</td><td class="num">11,000</td><td class="num">1,400원</td><td class="num">15,400,000원</td></tr>
+    <tr><td colspan="3">원화 수익률</td><td class="num">+18.46%</td></tr>
+  </table>
+  <p>달러 기준 10% 수익이 원화 기준 18.46%로 커졌습니다. 환율이 7.7% 올랐기 때문입니다. 만약 환율이 1,200원으로 떨어졌다면 11,000달러 × 1,200원 = 1,320만 원으로 수익률은 <strong>+1.54%</strong>에 그칩니다. 같은 주가 상승인데 환율 하나로 결과가 17%p 가까이 벌어집니다.</p>
+
+  <h2 id="spread">환전 스프레드와 수수료</h2>
+  <p>환율에는 사는 값과 파는 값이 다릅니다. 은행 창구에서 달러를 사면 매매기준율보다 1% 안팎 비싸게 사고, 팔 때는 1% 안팎 싸게 팝니다. 왕복 2%면 1,300만 원 기준 <strong>26만 원</strong>이 사라집니다. 반면 증권사 환전 우대 90~100%를 쓰면 왕복 비용이 0.1~0.2% 수준으로 줄어 1만 원대가 됩니다.</p>
+  <ul>
+    <li><strong>환전 시점</strong> — 투자 직전에 한 번에 환전하면 그날 환율에 전부 노출됩니다. 3~6개월 나눠 환전하면 평균 환율 효과를 얻습니다.</li>
+    <li><strong>자동 환전</strong> — 증권사 자동 환전 서비스를 쓰면 매수 시점에 맞춰 환전되어 보유 현금의 환위험을 줄일 수 있습니다.</li>
+    <li><strong>달러 예금·MMF</strong> — 대기 자금을 달러로 보관하면 환차익·환차손이 발생하고, 이자에는 15.4% 세금이 붙습니다.</li>
+  </ul>
+
+  <h2 id="hedge">환헤지 ETF — 환율을 빼고 주가만</h2>
+  <p>이름에 (H)가 붙은 ETF는 환율 변동을 선물로 상쇄해 주가 수익률만 원화로 받는 구조입니다. 원화 강세가 예상될 때 유리하지만 두 가지 비용이 있습니다. 환율이 오를 때의 이익을 포기하는 것, 그리고 선물 롤오버 비용(연 0.2~1% 수준)을 부담하는 것입니다. 장기 보유에서는 이 비용이 누적되므로, <strong>투자 기간이 길수록 환헤지의 매력은 줄어듭니다</strong>. 반대로 1~2년 안에 원화로 쓸 자금이라면 환헤지가 변동성을 낮춰 줍니다.</p>
+  <div class="callout">
+    <p><b>환노출 vs 환헤지 선택 기준</b> — ① 원화로 쓸 시점이 명확한가 ② 투자 기간이 3년 이상인가 ③ 환율이 오를 것이라는 확신이 있는가. 세 질문에 답하면 대부분 결정됩니다. 확신이 없다면 절반은 환노출, 절반은 환헤지로 나누는 방법도 있습니다.</p>
+  </div>
+
+  <h2 id="tax">세금은 어느 환율로 계산하나</h2>
+  <p>해외주식 양도차익은 취득가액과 양도가액을 각각 해당 거래일의 환율로 원화 환산해 계산합니다. 앞의 예에서 원화 차익은 15,400,000 − 13,000,000 = <strong>240만 원</strong>입니다. 연 250만 원 기본공제가 남아 있다면 이 거래의 양도세는 0원입니다. 달러로는 1,000달러(약 130만 원)를 벌었지만, 환율 상승 덕분에 원화 차익이 240만 원이 된 경우입니다.</p>
+  <p>반대로 환율이 하락하면 원화 차익이 줄어 세금도 줄어듭니다. 그래서 12월에 매도할 때는 <strong>주가와 환율을 함께</strong> 보고 실현 여부를 정하는 것이 좋습니다. 환율은 취득일·양도일의 기준환율(또는 실제 거래 환율)을 쓰며, 증권사 양도소득 내역서에 계산된 값이 나옵니다. 자세한 계산은 <a href="us-stock-tax-guide.html">미국주식 양도세 계산기</a>에서 확인할 수 있습니다.</p>
+
+  <h2 id="dollar">달러 자산의 역할</h2>
+  <p>달러 자산은 원화 자산과 항상 반대로 움직이지는 않지만, 위기 국면에서 원화가 약해지는 경향이 있어 포트폴리오의 변동성을 낮추는 역할을 합니다. 다만 원화 기준으로 보면 달러 자산의 변동성이 커집니다. 달러가 강세일 때는 원화 평가액이 늘고, 원화가 강세일 때는 줄어듭니다. <strong>분산 효과와 환위험은 같은 동전의 양면</strong>입니다.</p>
+  <p>달러 비중은 목표를 정해 두는 편이 좋습니다. 예를 들어 전체 금융자산의 20~40%를 달러 자산으로 두고, 비중이 벗어나면 리밸런싱합니다. 환율 전망으로 비중을 크게 바꾸는 것은 타이밍에 해당하며, 맞히기 어렵습니다.</p>
+
+  <h2 id="check">환율을 볼 때 확인할 것</h2>
+  <ol>
+    <li><strong>명목 환율 vs 실질 환율</strong> — 물가 차이를 반영한 실질 환율은 무역 경쟁력을 보여 줍니다. 명목 환율만으로 고평가·저평가를 판단하기 어렵습니다.</li>
+    <li><strong>금리 차</strong> — 미국과 한국의 금리 차가 벌어지면 자금이 달러로 이동해 환율이 오르는 압력이 생깁니다.</li>
+    <li><strong>수급</strong> — 수출입 대금, 외국인 투자 자금, 국민연금 해외투자 등이 단기 환율을 움직입니다.</li>
+    <li><strong>내 노출</strong> — 내 자산 중 달러 비중이 얼마인지, 앞으로 달러로 쓸 돈이 얼마인지가 환율 전망보다 중요합니다.</li>
+  </ol>
+  <p>환율을 맞히려 하기보다 <strong>비중과 기간으로 관리</strong>하는 것이 현실적입니다. 환율이 오르면 원화 평가액이 늘지만, 그 시점에 원화로 바꾸지 않으면 확정되지 않습니다. 필요한 시점에 필요한 만큼만 환전하는 계획이 수익률보다 안전합니다.</p>
+
+  <h2 id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary>환율이 오르면 해외주식이 무조건 유리한가요?</summary><p>보유 중이라면 원화 평가액은 늘어납니다. 하지만 살 때는 비싸게 사는 것이고, 팔아서 원화로 바꿀 때만 확정됩니다. 또 환율 상승은 보통 달러 강세·위험 회피 국면과 함께 와서 주가가 같이 떨어지는 경우가 많습니다. 반대로 원화 강세장에서는 주가가 올라도 원화 수익이 줄어듭니다.</p></details>
+  <details class="faq"><summary>환헤지 ETF와 일반 ETF는 무엇이 다른가요?</summary><p>환헤지(H) ETF는 환율 변동을 선물로 상쇄해 주가 수익률만 원화로 받는 구조입니다. 원화 강세가 예상되면 유리하지만, 환율 상승 수익을 포기하고 선물 롤오버 비용(연 0.2~1% 수준)을 부담합니다. 장기 보유에서는 헤지 비용이 누적되므로 투자 기간과 환율 전망을 함께 봐야 합니다.</p></details>
+  <details class="faq"><summary>환전은 언제 하는 것이 좋나요?</summary><p>환율을 맞히려 하기보다 필요한 시점에 나눠 하는 편이 안전합니다. 목표 금액이 있다면 3~6개월에 걸쳐 분할 환전하고, 증권사 자동 환전·환전 우대율을 확인하세요. 은행 창구보다 증권사 환전 우대가 큰 경우가 많지만, 우대율은 이벤트에 따라 달라집니다.</p></details>
+  <details class="faq"><summary>양도세는 어느 환율로 계산하나요?</summary><p>취득가액과 양도가액을 각각 실제 거래일의 환율(또는 국세청 기준환율)로 원화 환산해 차익을 계산합니다. 그래서 같은 달러 수익이라도 환율에 따라 원화 과세표준이 달라집니다. 연 250만 원 기본공제는 원화 기준 합산 손익에 적용됩니다.</p></details>
+  <details class="faq"><summary>달러 예금과 해외주식 중 무엇이 나은가요?</summary><p>목적이 다릅니다. 달러 예금은 원금 변동이 작고 이자·환차익이 과세되며, 해외주식은 기대수익과 변동성이 모두 큽니다. 단기 자금은 예금·MMF, 장기 투자 자금은 주식·ETF처럼 기간과 감내 가능한 손실로 나누는 것이 일반적입니다.</p></details>
+  <p class="mini" style="margin-top:22px">환율과 수수료는 설명을 위한 가정값이며 실제 우대율은 금융사·시점에 따라 다릅니다. 기준환율 적용 방식은 국세청·증권사 안내를 확인하세요. 기준: 2026년 12월.</p>
+</article>
+
+<section class="related">
+  <h2>함께 읽으면 좋은 글</h2>
+  <p class="mini">계산기로 직접 숫자를 넣어 보면 이해가 빨라집니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+  <div class="calgrid">
+      <a class="calcard" href="fx-breakeven.html">
+        <div class="ic">💱</div>
+        <h3>환율·손익분기 계산기</h3>
+        <p>주가와 환율, 수수료를 넣어 원화 실수익률과 본전 환율·주가를 바로 계산합니다.</p>
+        <span class="tag">💱 환율 계산 →</span>
+      </a>
+      <a class="calcard" href="etf-fee-drag.html">
+        <div class="ic">🧮</div>
+        <h3>국내 vs 미국 ETF</h3>
+        <p>환전 비용과 보수, 과세 차이를 넣어 국내 상장 ETF와 미국 직접 투자의 세후 수익을 비교합니다.</p>
+        <span class="tag">🧮 ETF 비교 →</span>
+      </a>
+      <a class="calcard" href="us-stock-tax-guide.html">
+        <div class="ic">💰</div>
+        <h3>미국주식 양도세 계산기</h3>
+        <p>환율을 반영한 실현 손익으로 22% 양도세와 250만 원 공제 후 세액을 계산하세요.</p>
+        <span class="tag">💰 양도세 계산 →</span>
+      </a>
+      <a class="calcard" href="compound-interest-guide.html">
+        <div class="ic">📈</div>
+        <h3>복리와 72의 법칙</h3>
+        <p>환율과 비용을 뺀 실질 수익률이 장기 복리에서 얼마나 차이를 만드는지 확인해 보세요.</p>
+        <span class="tag">📈 복리 가이드 →</span>
+      </a>
+  </div>
+</section>
+<a class="backlink" href="guides.html">← 가이드 전체 목록</a>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fnav">
+      <a href="index.html">계산기 홈</a>
+      <a href="guides.html">📚 가이드·칼럼</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="market-replay.html">🎮 어제 장 트레이딩 게임</a>
+      <a href="voc-400.html">🏛 VOC 400년 시뮬레이터</a>
+    </div>
+    <div class="fnav">
+      <a href="us-stock-tax-guide.html">미국주식 양도세</a>
+      <a href="dividend-health-insurance.html">배당소득세·건보료</a>
+      <a href="sp500-vs-nasdaq100.html">S&amp;P500 vs 나스닥100</a>
+      <a href="isa-pension-tax.html">ISA·연금저축</a>
+      <a href="fx-breakeven.html">환율·손익분기</a>
+      <a href="avg-price-water.html">물타기·평단가</a>
+      <a href="etf-fee-drag.html">국내 vs 미국 ETF</a>
+    </div>
+    <div class="fnav">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관·면책</a>
+      <a href="rss.xml">RSS</a>
+    </div>
+    <p class="fine">주식하는 개구리 계산기는 2026년 기준 세법을 바탕으로 한 참고용 정보·계산 도구입니다. 실제 세액·보험료는 개인별 소득·재산·환율·금융사 처리에 따라 달라질 수 있으며, 세무·투자 판단의 최종 책임은 이용자에게 있습니다. © 2026 주식하는 개구리 계산기.</p>
+  </div>
+</footer>
+<script src="assets/kit.js"></script>
+<script>KIT.theme();</script>
+</body>
+</html>

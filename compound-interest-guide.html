@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복리 계산법과 72의 법칙 — 10년 뒤 얼마가 될까 | 주식하는 개구리 계산기</title>
+<meta name="description" content="복리 계산 공식과 72의 법칙으로 10년·20년 뒤 금액을 암산하고, 거치식과 적립식의 차이, ETF 보수와 세금이 복리를 얼마나 깎는지, 인플레이션을 뺀 실질 수익률까지 표로 정리했습니다.">
+<meta name="keywords" content="복리 계산, 72의 법칙, 적립식 투자, 복리 계산기, 세후 수익률, 실질 수익률, ETF 보수, 장기 투자">
+<meta name="author" content="주식하는 개구리 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="naver-site-verification" content="cdb28886cc67b8325db51e7ed2cb076ad8123aeb">
+<meta name="naver-site-verification" content="ad395d8f5a244191d970977240f0743daef43cdb">
+<link rel="canonical" href="https://ant-econ.github.io/compound-interest-guide.html">
+<link rel="alternate" type="application/rss+xml" title="주식하는 개구리 계산기 RSS" href="https://ant-econ.github.io/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="주식하는 개구리 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="복리 계산법과 72의 법칙 — 10년 뒤 얼마가 될까">
+<meta property="og:description" content="원금·수익률·기간만으로 복리 결과를 계산하고, 72의 법칙·적립식·세금·인플레이션까지 반영해 실제 손에 남는 금액을 정리했습니다.">
+<meta property="og:url" content="https://ant-econ.github.io/compound-interest-guide.html">
+<meta property="og:image" content="https://ant-econ.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="복리 계산법과 72의 법칙 — 10년 뒤 얼마가 될까">
+<meta name="twitter:description" content="원금·수익률·기간만으로 복리 결과를 계산하고, 72의 법칙·적립식·세금·인플레이션까지 반영해 실제 손에 남는 금액을 정리했습니다.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261204">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "복리, 10년이면 얼마가 될까",
+   "description": "복리 계산 공식과 72의 법칙으로 10년·20년 뒤 금액을 암산하고, 거치식과 적립식의 차이, ETF 보수와 세금이 복리를 얼마나 깎는지, 인플레이션을 뺀 실질 수익률까지 표로 정리했습니다.",
+   "url": "https://ant-econ.github.io/compound-interest-guide.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ant-econ.github.io/compound-interest-guide.html"
+   },
+   "inLanguage": "ko-KR",
+   "datePublished": "2026-12-04T09:00:00+09:00",
+   "dateModified": "2026-12-04T09:00:00+09:00",
+   "author": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/about.html"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "주식하는 개구리 계산기",
+    "url": "https://ant-econ.github.io/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ant-econ.github.io/assets/og.png"
+    }
+   },
+   "image": "https://ant-econ.github.io/assets/og.png",
+   "articleSection": "📈 복리·수익률",
+   "keywords": "복리 계산, 72의 법칙, 적립식 투자, 복리 계산기, 세후 수익률, 실질 수익률, ETF 보수, 장기 투자"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "계산기 홈",
+     "item": "https://ant-econ.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "가이드",
+     "item": "https://ant-econ.github.io/guides.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "복리와 72의 법칙",
+     "item": "https://ant-econ.github.io/compound-interest-guide.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "72의 법칙은 얼마나 정확한가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "연 3~10% 구간에서는 실제 두 배 시점과 1년 안팎 차이입니다. 연 3%는 72÷3=24년(실제 23.4년), 연 7%는 10.3년(실제 10.2년), 연 10%는 7.2년(실제 7.3년)입니다. 수익률이 15%를 넘으면 오차가 커지므로 69.3÷r 또는 72÷r 중 정확한 쪽을 쓰는 편이 좋습니다. 암산용으로는 72가 나눗셈이 쉬워 가장 널리 쓰입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "적립식이 거치식보다 항상 유리한가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 적립식은 하락장에서 더 많은 수량을 사는 효과가 있지만, 상승장에서는 일찍 넣은 돈보다 늦게 넣은 돈의 복리 기간이 짧습니다. 같은 총액을 넣는다면 상승장에서는 거치식이, 하락 후 상승장에서는 적립식이 유리합니다. 다만 미래를 모르기 때문에 대부분은 목표 금액과 현금 흐름에 맞춰 적립식을 선택합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "복리 계산기에 세금을 어떻게 넣나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "계산기는 세전 금액을 보여 줍니다. 세후 금액을 보려면 결과에서 세금을 빼면 됩니다. 국내 상장 ETF·주식 매매차익은 대주주가 아닌 이상 비과세이고, 배당은 15.4% 원천징수됩니다. 해외주식은 연 250만 원 공제 후 22%, ISA는 200만 원(서민형 400만 원) 비과세 후 초과분 9.9%입니다. 연금저축·IRP는 과세이연 후 연금 수령 시 3.3~5.5%로 과세됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "월 적립액을 늘리는 것과 수익률을 높이는 것 중 무엇이 중요하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "둘 다 복리에 곱해지지만 통제 가능성은 다릅니다. 시장 수익률은 내가 정할 수 없지만 저축액과 비용은 정할 수 있습니다. 월 50만 원을 20년 넣어 연 7%를 얻으면 약 2억 6,046만 원이고, 같은 기간 연 10%면 약 3억 7,968만 원입니다. 수익률 3%p 차이는 크지만, 그 3%p를 확실히 얻는 방법은 없습니다. 먼저 적립액과 비용을 점검하는 편이 현실적입니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "인플레이션은 어떻게 반영하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "실질 수익률 = (1+명목 수익률) ÷ (1+물가상승률) − 1입니다. 명목 7%, 물가 3%면 실질은 약 3.88%이고, 72의 법칙으로 18.6년마다 구매력이 두 배가 됩니다. 계산기 결과를 '오늘의 돈'으로 비교하려면 이 비율로 한 번 더 나눠 보세요."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5969786760477948" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="frog" src="assets/frog-mascot.png" alt="" width="26" height="26"> 주식하는 개구리 계산기</a>
+    <nav class="top">
+      <a href="index.html">계산기 홈</a>
+      <a href="market-replay.html">🎮 트레이딩 게임</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="us-stock-tax-guide.html">미국주식 세금</a>
+      <a href="dividend-health-insurance.html">배당·건보</a>
+      <a href="isa-pension-tax.html">ISA·연금</a>
+      <a href="guides.html" class="on">📚 가이드</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button class="themebtn" id="themebtn" aria-label="화면 테마 바꾸기" title="다크/라이트 전환">☾</button>
+  </div>
+</header>
+
+<main class="wrap narrow doc">
+<nav class="breadcrumb" aria-label="현재 위치"><a href="index.html">계산기 홈</a><span>›</span><a href="guides.html">가이드</a><span>›</span>복리와 72의 법칙</nav>
+<section class="pagehead">
+  <div class="crumbtab">📈 복리·수익률</div>
+  <h1>복리, 10년이면 <em>얼마</em>가 될까</h1>
+  <p class="lede">복리는 원금·수익률·기간 세 숫자로 결정됩니다. 72의 법칙으로 두 배 시점을 암산하고, 적립식·세금·수수료·인플레이션을 넣어 '실제로 손에 남는 금액'을 계산해 봅니다.</p>
+</section>
+
+<article class="card prose">
+  <p class="meta">2026년 12월 4일 · 약 10분 · 주식하는 개구리 계산기 편집팀</p>
+  <p>“10년 뒤에 얼마가 될까”라는 질문은 의외로 간단한 곱셈으로 답할 수 있습니다. 복리는 <strong>원금 × (1 + 수익률)<sup>기간</sup></strong>이라는 한 줄로 계산됩니다. 문제는 그 한 줄에 무엇을 넣느냐입니다. 세전 수익률을 넣으면 계좌에 찍히는 숫자가 나오고, 세금과 수수료, 물가를 넣으면 실제로 쓸 수 있는 돈이 나옵니다. 이 글은 두 숫자가 얼마나 다른지, 그리고 복리를 계산할 때 사람들이 가장 자주 틀리는 지점을 정리합니다.</p>
+
+  <h2 id="three">복리는 세 숫자로 결정된다</h2>
+  <p>복리 결과를 바꾸는 것은 원금, 수익률, 기간 세 가지입니다. 원금 1,000만 원을 연 5%로 10년 굴리면 <strong>1,629만 원</strong>, 20년이면 <strong>2,653만 원</strong>, 30년이면 <strong>4,322만 원</strong>이 됩니다. 수익률이 같아도 기간이 두 배가 되면 결과는 두 배가 아니라 그 이상이 됩니다. 이것이 복리의 핵심입니다.</p>
+  <table>
+    <tr><th>원금 1,000만 원</th><th class="num">10년</th><th class="num">20년</th><th class="num">30년</th></tr>
+    <tr><td>연 5%</td><td class="num">1,629만</td><td class="num">2,653만</td><td class="num">4,322만</td></tr>
+    <tr><td>연 7%</td><td class="num">1,967만</td><td class="num">3,870만</td><td class="num">7,612만</td></tr>
+    <tr><td>연 10%</td><td class="num">2,594만</td><td class="num">6,727만</td><td class="num">17,449만</td></tr>
+  </table>
+  <p>표에서 눈여겨볼 것은 5%와 10%의 차이입니다. 10년에서는 965만 원 차이지만 30년에서는 1억 3,127만 원 차이로 벌어집니다. 수익률 5%p 차이가 기간을 만나 증폭된 결과입니다. 그래서 장기 투자에서는 “얼마나 벌었나”보다 “얼마의 비용과 세금을 뺐나”가 더 중요해집니다.</p>
+
+  <h2 id="rule72">72의 법칙 — 두 배가 되는 시간</h2>
+  <p>원금이 두 배가 되는 데 걸리는 시간은 <strong>72 ÷ 수익률(%)</strong>로 암산할 수 있습니다. 연 7%면 약 10.3년, 연 10%면 약 7.2년입니다. 실제 값과 비교해 보면 3~10% 구간에서는 1년 안쪽으로 맞습니다.</p>
+  <table>
+    <tr><th>연 수익률</th><th class="num">72의 법칙</th><th class="num">실제 두 배 시점</th><th class="num">차이</th></tr>
+    <tr><td>3%</td><td class="num">24.0년</td><td class="num">23.4년</td><td class="num">+0.6년</td></tr>
+    <tr><td>5%</td><td class="num">14.4년</td><td class="num">14.2년</td><td class="num">+0.2년</td></tr>
+    <tr><td>7%</td><td class="num">10.3년</td><td class="num">10.2년</td><td class="num">+0.1년</td></tr>
+    <tr><td>10%</td><td class="num">7.2년</td><td class="num">7.3년</td><td class="num">-0.1년</td></tr>
+  </table>
+  <p>이 법칙은 물가에도 그대로 씁니다. 물가가 연 3%로 오르면 화폐의 구매력은 약 24년마다 절반이 됩니다. “30년 뒤 1억”이 오늘의 1억과 같지 않다는 뜻입니다. 계산기 결과를 볼 때 명목 금액과 함께 실질 가치를 떠올려야 하는 이유입니다.</p>
+
+  <h2 id="lump">거치식 — 한 번에 넣었을 때</h2>
+  <p>거치식은 시작 시점의 수익률이 전부를 좌우합니다. 1,000만 원을 연 7%로 20년 굴리면 3,870만 원이지만, 시작이 2년 늦어 18년만 굴리면 약 3,380만 원으로 490만 원 줄어듭니다. 복리에서 <strong>가장 비싼 것은 기회비용이 아니라 시간</strong>입니다.</p>
+  <div class="callout">
+    <p><b>“타이밍을 기다리면” 생기는 비용</b> — 1,000만 원을 1년 미루면 연 7% 기준으로 약 70만 원, 10년 미루면 약 967만 원의 복리 기회를 잃습니다. 물론 고점에 한 번에 넣는 위험도 있으므로, 거치식은 기간이 길고 여유 자금일 때, 적립식은 언제 시작할지 모를 때 적합합니다.</p>
+  </div>
+
+  <h2 id="dca">적립식 — 시간이 원금을 이긴다</h2>
+  <p>월 50만 원씩 넣는 적립식은 20년 동안 원금 1억 2,000만 원을 넣습니다. 연 7% 수익률을 가정하면 20년 뒤 약 <strong>2억 6,046만 원</strong>이 되어 원금의 2.17배가 됩니다. 같은 기간 연 10%면 3억 7,968만 원, 연 5%면 2억 552만 원입니다.</p>
+  <table>
+    <tr><th>월 50만 원 적립</th><th class="num">10년</th><th class="num">20년</th><th class="num">30년</th></tr>
+    <tr><td>연 5%</td><td class="num">7,764만</td><td class="num">20,552만</td><td class="num">41,613만</td></tr>
+    <tr><td>연 7%</td><td class="num">8,654만</td><td class="num">26,046만</td><td class="num">60,999만</td></tr>
+    <tr><td>연 10%</td><td class="num">10,242만</td><td class="num">37,968만</td><td class="num">113,024만</td></tr>
+  </table>
+  <p>적립식의 장점은 수익률이 아니라 <strong>행동</strong>에 있습니다. 매달 자동이체로 넣으면 고점과 저점을 나눠 사게 되고, 하락장에서도 수량이 쌓입니다. 단점은 상승장에서 늦게 넣은 돈의 복리 기간이 짧다는 것입니다. 그래서 “적립식이 항상 낫다”기보다는, 목표 금액과 현금 흐름이 정해진 사람에게 맞는 방식이라고 보는 편이 정확합니다.</p>
+
+  <h2 id="cost">수익률 1%p보다 비용 0.5%p가 먼저다</h2>
+  <p>ETF 보수가 연 0.5%p 높다고 해 보겠습니다. 1,000만 원을 30년 굴릴 때 연 7%와 연 6.5%의 차이는 <strong>7,612만 원 vs 6,614만 원</strong>, 약 998만 원입니다. 매년 0.5%를 아끼는 일이 30년 뒤 1,000만 원 가까이 되는 것입니다. 수익률을 0.5%p 올리기는 어렵지만 보수를 0.5%p 낮추는 것은 상품 선택만으로 가능합니다.</p>
+  <p>세금도 같은 방식으로 작동합니다. 매년 배당을 받아 15.4%를 떼고 재투자하면, 그만큼 복리 원금이 줄어듭니다. 30년 동안 매년 2% 배당을 받는 상품이라면 세금으로 빠지는 누적 금액은 원금의 20%를 넘을 수 있습니다. 절세 계좌를 쓰는 이유가 여기에 있습니다.</p>
+
+  <h2 id="tax">세금을 넣으면 얼마나 남나</h2>
+  <p>1,000만 원을 연 8%로 10년 굴리면 세전 2,159만 원입니다. 수익 1,159만 원에 대해 계좌 종류별로 세금을 계산해 보겠습니다.</p>
+  <table>
+    <tr><th>계좌</th><th class="num">세전 평가액</th><th class="num">세금</th><th class="num">세후</th></tr>
+    <tr><td>일반 계좌(해외주식 22%)</td><td class="num">2,159만</td><td class="num">255만</td><td class="num">1,904만</td></tr>
+    <tr><td>ISA(200만 비과세 + 초과 9.9%)</td><td class="num">2,159만</td><td class="num">95만</td><td class="num">2,064만</td></tr>
+    <tr><td>연금저축(과세이연, 수령 시 3.3% 가정)</td><td class="num">2,159만</td><td class="num">71만</td><td class="num">2,088만</td></tr>
+  </table>
+  <p>같은 수익에도 계좌에 따라 160만 원 이상 차이가 납니다. 여기에 세액공제(연금저축 600만 원, IRP 합산 900만 원)까지 더하면 차이는 더 커집니다. 다만 연금저축은 중도해지 시 공제받은 세액을 토해내야 하므로, <strong>묶어 둘 수 있는 기간</strong>을 먼저 정해야 합니다. 계좌별 한도와 계산은 <a href="isa-pension-tax.html">ISA·연금저축 계산기</a>에서 확인할 수 있습니다.</p>
+
+  <h2 id="real">인플레이션을 빼면 남는 것</h2>
+  <p>명목 수익률 7%도 물가가 3% 오르면 실질 수익률은 <strong>3.88%</strong>입니다. 공식은 (1+명목) ÷ (1+물가) − 1입니다. 10%와 3%라면 6.80%, 5%와 2.5%라면 2.44%입니다. 실질 기준으로는 72의 법칙이 적용되는 속도도 느려집니다. 연 7%, 물가 3%라면 구매력이 두 배가 되는 데 약 18.6년이 걸립니다.</p>
+  <table>
+    <tr><th>명목 수익률</th><th>물가상승률</th><th class="num">실질 수익률</th><th class="num">구매력 2배까지</th></tr>
+    <tr><td>5%</td><td>2.5%</td><td class="num">2.44%</td><td class="num">약 29.5년</td></tr>
+    <tr><td>7%</td><td>3.0%</td><td class="num">3.88%</td><td class="num">약 18.6년</td></tr>
+    <tr><td>10%</td><td>3.0%</td><td class="num">6.80%</td><td class="num">약 10.6년</td></tr>
+  </table>
+
+  <h2 id="trap">복리가 배신하는 순간</h2>
+  <p>복리는 수익률이 일정할 때만 아름답습니다. 100만 원이 1년에 50% 오르고 다음 해 50% 떨어지면 150만 원에서 75만 원이 됩니다. 산술 평균 수익률은 0%지만 실제 결과는 -25%입니다. 원금을 회복하려면 75만 원에서 33.3%가 올라야 합니다. 변동성이 큰 자산에서 “평균 수익률”을 믿으면 안 되는 이유입니다.</p>
+  <ul>
+    <li><strong>잦은 매매</strong> — 수수료와 세금이 매번 복리 원금을 깎습니다. 해외주식은 매도할 때마다 22%가 붙을 수 있습니다.</li>
+    <li><strong>레버리지</strong> — 손실도 같은 배수로 커지고, 반대매매로 회복 기회 자체를 잃을 수 있습니다.</li>
+    <li><strong>확정 수익으로 착각</strong> — 계산기의 수익률은 가정값입니다. 미래 수익을 보장하지 않습니다.</li>
+    <li><strong>세금·수수료 무시</strong> — 세전 수익률로 계획을 세우면 목표 금액에 닿지 못합니다.</li>
+  </ul>
+  <div class="callout warn">
+    <p><b>복리 계산의 순서</b> — ① 세후 수익률을 정한다(세금·보수 차감) ② 물가를 뺀 실질 수익률을 확인한다 ③ 원금과 기간을 넣는다. 이 순서를 지키면 계산기 숫자와 실제 생활 사이의 간격이 줄어듭니다.</p>
+  </div>
+
+  <h2 id="how">계산기로 직접 해보는 순서</h2>
+  <ol>
+    <li><strong>목표 금액을 정합니다.</strong> “10년 뒤 1억”처럼 기간과 금액을 함께 적습니다.</li>
+    <li><strong>세후 기대 수익률을 넣습니다.</strong> 해외주식 위주라면 세전 7%를 세후 약 5.5%로 낮춰 잡는 식입니다.</li>
+    <li><strong>월 적립액과 현재 원금을 입력합니다.</strong> <a href="index.html#compound">복리·적립식 계산기</a>가 목표까지 남은 금액과 필요한 적립액을 보여 줍니다.</li>
+    <li><strong>비용을 한 번 더 확인합니다.</strong> ETF 보수와 환전 비용은 <a href="etf-fee-drag.html">국내 vs 미국 ETF 계산기</a>에서 비교할 수 있습니다.</li>
+  </ol>
+  <p>계산 결과가 목표에 못 미친다면 선택지는 세 가지입니다. 적립액을 늘리거나, 기간을 늘리거나, 기대 수익률을 높이는 것입니다. 앞의 두 가지는 내가 통제할 수 있지만 마지막은 시장이 결정합니다. 그래서 현실적인 순서는 적립액 → 기간 → 자산 배분 순입니다.</p>
+
+  <h2 id="faq">자주 묻는 질문</h2>
+  <details class="faq"><summary>72의 법칙은 얼마나 정확한가요?</summary><p>연 3~10% 구간에서는 실제 두 배 시점과 1년 안팎 차이입니다. 연 3%는 72÷3=24년(실제 23.4년), 연 7%는 10.3년(실제 10.2년), 연 10%는 7.2년(실제 7.3년)입니다. 수익률이 15%를 넘으면 오차가 커지므로 69.3÷r 또는 72÷r 중 정확한 쪽을 쓰는 편이 좋습니다. 암산용으로는 72가 나눗셈이 쉬워 가장 널리 쓰입니다.</p></details>
+  <details class="faq"><summary>적립식이 거치식보다 항상 유리한가요?</summary><p>아닙니다. 적립식은 하락장에서 더 많은 수량을 사는 효과가 있지만, 상승장에서는 일찍 넣은 돈보다 늦게 넣은 돈의 복리 기간이 짧습니다. 같은 총액을 넣는다면 상승장에서는 거치식이, 하락 후 상승장에서는 적립식이 유리합니다. 다만 미래를 모르기 때문에 대부분은 목표 금액과 현금 흐름에 맞춰 적립식을 선택합니다.</p></details>
+  <details class="faq"><summary>복리 계산기에 세금을 어떻게 넣나요?</summary><p>계산기는 세전 금액을 보여 줍니다. 세후 금액을 보려면 결과에서 세금을 빼면 됩니다. 국내 상장 ETF·주식 매매차익은 대주주가 아닌 이상 비과세이고, 배당은 15.4% 원천징수됩니다. 해외주식은 연 250만 원 공제 후 22%, ISA는 200만 원(서민형 400만 원) 비과세 후 초과분 9.9%입니다. 연금저축·IRP는 과세이연 후 연금 수령 시 3.3~5.5%로 과세됩니다.</p></details>
+  <details class="faq"><summary>월 적립액을 늘리는 것과 수익률을 높이는 것 중 무엇이 중요하나요?</summary><p>둘 다 복리에 곱해지지만 통제 가능성은 다릅니다. 시장 수익률은 내가 정할 수 없지만 저축액과 비용은 정할 수 있습니다. 월 50만 원을 20년 넣어 연 7%를 얻으면 약 2억 6,046만 원이고, 같은 기간 연 10%면 약 3억 7,968만 원입니다. 수익률 3%p 차이는 크지만, 그 3%p를 확실히 얻는 방법은 없습니다. 먼저 적립액과 비용을 점검하는 편이 현실적입니다.</p></details>
+  <details class="faq"><summary>인플레이션은 어떻게 반영하나요?</summary><p>실질 수익률 = (1+명목 수익률) ÷ (1+물가상승률) − 1입니다. 명목 7%, 물가 3%면 실질은 약 3.88%이고, 72의 법칙으로 18.6년마다 구매력이 두 배가 됩니다. 계산기 결과를 '오늘의 돈'으로 비교하려면 이 비율로 한 번 더 나눠 보세요.</p></details>
+  <p class="mini" style="margin-top:22px">이 글의 계산은 연 복리, 세금은 인출 시점에 한 번 과세하는 단순 가정을 쓴 예시입니다. 실제 세액은 보유 기간의 매매·배당·환율에 따라 달라지며, 수익률은 미래를 보장하지 않습니다. 기준: 2026년 12월.</p>
+</article>
+
+<section class="related">
+  <h2>함께 읽으면 좋은 글</h2>
+  <p class="mini">계산기로 직접 숫자를 넣어 보면 이해가 빨라집니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+  <div class="calgrid">
+      <a class="calcard" href="index.html#compound">
+        <div class="ic">📈</div>
+        <h3>복리·적립식 계산기</h3>
+        <p>월 적립액과 기간, 기대 수익률을 넣으면 미래 평가액과 납입 원금 대비 수익을 바로 보여 줍니다.</p>
+        <span class="tag">📈 복리 계산 →</span>
+      </a>
+      <a class="calcard" href="etf-fee-drag.html">
+        <div class="ic">🧮</div>
+        <h3>국내 vs 미국 ETF 계산기</h3>
+        <p>보수 0.03%p 차이와 세금 15.4% vs 22%, 환전 비용을 넣어 장기 세후 수익을 비교합니다.</p>
+        <span class="tag">🧮 비용 비교 →</span>
+      </a>
+      <a class="calcard" href="isa-pension-tax.html">
+        <div class="ic">🧾</div>
+        <h3>ISA·연금저축 계산기</h3>
+        <p>비과세 한도와 세액공제를 반영해 절세 계좌에서 복리가 얼마나 커지는지 확인하세요.</p>
+        <span class="tag">🧾 절세 계좌 →</span>
+      </a>
+      <a class="calcard" href="exchange-rate-guide.html">
+        <div class="ic">💱</div>
+        <h3>환율과 해외투자 수익률</h3>
+        <p>주가 수익률에 환율 변동을 곱해 원화 기준 실질 수익률을 계산하는 방법을 정리했습니다.</p>
+        <span class="tag">💱 환율 가이드 →</span>
+      </a>
+  </div>
+</section>
+<a class="backlink" href="guides.html">← 가이드 전체 목록</a>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fnav">
+      <a href="index.html">계산기 홈</a>
+      <a href="guides.html">📚 가이드·칼럼</a>
+      <a href="portfolio-check.html">📊 포트폴리오 진단</a>
+      <a href="market-replay.html">🎮 어제 장 트레이딩 게임</a>
+      <a href="voc-400.html">🏛 VOC 400년 시뮬레이터</a>
+    </div>
+    <div class="fnav">
+      <a href="us-stock-tax-guide.html">미국주식 양도세</a>
+      <a href="dividend-health-insurance.html">배당소득세·건보료</a>
+      <a href="sp500-vs-nasdaq100.html">S&amp;P500 vs 나스닥100</a>
+      <a href="isa-pension-tax.html">ISA·연금저축</a>
+      <a href="fx-breakeven.html">환율·손익분기</a>
+      <a href="avg-price-water.html">물타기·평단가</a>
+      <a href="etf-fee-drag.html">국내 vs 미국 ETF</a>
+    </div>
+    <div class="fnav">
+      <a href="about.html">사이트 소개</a>
+      <a href="contact.html">문의</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관·면책</a>
+      <a href="rss.xml">RSS</a>
+    </div>
+    <p class="fine">주식하는 개구리 계산기는 2026년 기준 세법을 바탕으로 한 참고용 정보·계산 도구입니다. 실제 세액·보험료는 개인별 소득·재산·환율·금융사 처리에 따라 달라질 수 있으며, 세무·투자 판단의 최종 책임은 이용자에게 있습니다. © 2026 주식하는 개구리 계산기.</p>
+  </div>
+</footer>
+<script src="assets/kit.js"></script>
+<script>KIT.theme();</script>
+</body>
+</html>
