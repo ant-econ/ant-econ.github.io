@@ -325,3 +325,9 @@ footer.site .fine{line-height:1.7;font-size:12.5px;max-width:760px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:560px){.split{grid-template-columns:1fr}}
 
+
+/* 데스크톱 내비게이션: 항목이 늘어도 한 줄에 들어가게 */
+@media (min-width:901px){
+  nav.top{gap:2px}
+  nav.top a{font-size:13.5px;padding:7px 9px}
+}
