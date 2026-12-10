@@ -6,8 +6,24 @@
     <description>미국주식 양도소득세·배당소득세·ISA·연금·환율·평단가·ETF 비용을 직접 계산하는 무료 금융 계산기와 2026년 기준 세법 가이드</description>
     <language>ko</language>
     <copyright>주식하는 개구리 계산기</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 15:00:00 +0900</lastBuildDate>
     <atom:link href="https://ant-econ.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>해외주식 양도세 250만 원 막차 — 12월 29일 전 손실 얼마나 팔아야 하나</title>
+      <link>https://ant-econ.github.io/tax-harvesting.html</link>
+      <guid isPermaLink="true">https://ant-econ.github.io/tax-harvesting.html</guid>
+      <description>2026년 미국 주식 마지막 매도일(12월 29일, 결제 12월 31일) 기준으로 세금 0원까지 필요한 손실 매도액과 아끼는 세액을 계산합니다. 결제일이 귀속연도를 가르는 이유, 손절 후 재매수 주의점, RIA 50% 감면까지.</description>
+      <category>절세</category>
+      <pubDate>Thu, 10 Dec 2026 15:00:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>연말정산 막차 — 12월 남은 3주 체크카드·연금저축으로 환급 늘리기</title>
+      <link>https://ant-econ.github.io/year-end-tax.html</link>
+      <guid isPermaLink="true">https://ant-econ.github.io/year-end-tax.html</guid>
+      <description>총급여 25% 문턱을 넘겼는지 판별하고, 12월 남은 지출의 신용·체크 최적 배분과 연금저축·IRP 900만 원 추가 납입 시 늘어나는 환급액을 계산합니다. 2027년부터 달라지는 대중교통 공제도 정리했습니다.</description>
+      <category>연말정산</category>
+      <pubDate>Thu, 10 Dec 2026 15:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>12월 절세 체크리스트 — 해외주식 손익통산부터 연금저축 900만 원까지</title>
       <link>https://ant-econ.github.io/year-end-tax-checklist.html</link>
