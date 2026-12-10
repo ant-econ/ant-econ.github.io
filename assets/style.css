@@ -331,3 +331,23 @@ footer.site .fine{line-height:1.7;font-size:12.5px;max-width:760px}
   nav.top{gap:2px}
   nav.top a{font-size:13.5px;padding:7px 9px}
 }
+
+/* ===== 2026-12 막차 도구 공통 (양도세 손익확정·연말정산) ===== */
+.sharebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.sbtn{border:1px solid var(--line);background:var(--bg-soft);color:var(--text);border-radius:11px;padding:9px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.sbtn.primary{background:linear-gradient(135deg,var(--accent),#3a6fe0);border-color:transparent;color:#fff}
+.sbtn.primary:hover{color:#fff;opacity:.94}
+.sharebar .stamp{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.dline{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--down);background:color-mix(in srgb,var(--down) 10%,transparent);border:1px solid color-mix(in srgb,var(--down) 30%,transparent);border-radius:999px;padding:5px 12px}
+.dline b{font-variant-numeric:tabular-nums}
+.dline.calm{color:var(--muted);background:var(--card-2);border-color:var(--line)}
+.kilist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0 0}
+.kibox{background:var(--card-2);border:1px solid var(--line);border-radius:13px;padding:12px 13px}
+.kibox span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.kibox b{font-size:16.5px;letter-spacing:-.03em}
+.kibox i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);background:#0f172a;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:200;max-width:88vw;text-align:center}
+html[data-theme="dark"] .toast{background:#e8eefc;color:#0f172a}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:560px){.sharebar .stamp{margin-left:0;width:100%}}
