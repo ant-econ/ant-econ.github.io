@@ -6,8 +6,16 @@
     <description>미국주식 양도소득세·배당소득세·ISA·연금·환율·평단가·ETF 비용을 직접 계산하는 무료 금융 계산기와 2026년 기준 세법 가이드</description>
     <language>ko</language>
     <copyright>주식하는 개구리 계산기</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 15:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 18:30:00 +0900</lastBuildDate>
     <atom:link href="https://ant-econ.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>금리를 올린 날, 코스피는 1.71% 올랐다 — 삼성전자·SK하이닉스가 버틴 이유</title>
+      <link>https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html</link>
+      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html</guid>
+      <description>연준이 기준금리를 0.25%p 올리고 점도표까지 올린 날, 코스피는 1.71% 오른 5,351.09에 마감했습니다. 빅스텝 우려를 덜어낸 케빈 워시 의장의 발언, 마이크론 11.11%·브로드컴 AI 매출 245%, SK하이닉스 자사주 8,944억 원 수급을 숫자로 뜯어봤습니다. 다음 변수는 오늘 밤 10시 30분 미국 11월 CPI.</description>
+      <category>시장 칼럼</category>
+      <pubDate>Thu, 10 Dec 2026 18:30:00 +0900</pubDate>
+    </item>
     <item>
       <title>해외주식 양도세 250만 원 막차 — 12월 29일 전 손실 얼마나 팔아야 하나</title>
       <link>https://ant-econ.github.io/tax-harvesting.html</link>
