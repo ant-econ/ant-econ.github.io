@@ -475,7 +475,11 @@
       parts.push('이미 공제 한도를 다 채웠습니다. 12월에 더 써도 공제는 늘지 않으니 카드 혜택이 큰 쪽을 쓰세요.');
     } else if (cardGainC < 1) {
       msg.className = 'note';
-      parts.push('카드 전환으로 늘어나는 공제가 없습니다. 남은 지출이 한도를 넘거나, 이미 조건이 맞춰져 있습니다.');
+      if (i.credit < MIN) {
+        parts.push('신용카드 사용액(' + won(i.credit) + ')이 아직 문턱(' + won(MIN) + ')보다 적어, 지금 남은 지출은 어느 카드로 써도 공제가 같습니다. 신용카드로 문턱을 넘긴 뒤부터 체크카드의 30%가 두 배로 유리해집니다.');
+      } else {
+        parts.push('12월에 카드를 바꿔도 늘어나는 공제가 없습니다. 남은 지출이 한도를 넘거나 이미 조건이 맞춰져 있습니다.');
+      }
     } else {
       msg.className = 'note';
       parts.push('12월 남은 지출을 <strong>' + (creditAdd > 0 ? '신용 ' + won(creditAdd) + ', 체크 ' + won(debitAdd) : '전부 체크카드') + '</strong>로 쓰면 세금이 <strong>' + won(cardGainC) + '</strong> 줄어듭니다.');
@@ -549,7 +553,7 @@
   (function () {
     var el = K.el('dd');
     var deadline = new Date('2026-12-31T23:59:59+09:00');
-    var days = Math.ceil((deadline - new Date()) / 86400000);
+    var days = Math.floor((deadline - new Date()) / 86400000);
     if (days > 0) el.innerHTML = '<b>D-' + days + '</b> · 12월 31일까지 남은 날';
     else if (days === 0) el.innerHTML = '<b>오늘 마감</b> · 12월 31일 납입·결제분까지';
     else { el.className = 'dline calm'; el.innerHTML = '<b>2026년 마감 지남</b> · 다음 해 기준으로 다시 확인하세요'; }
