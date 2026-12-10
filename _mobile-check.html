@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>mobile-check</title>
+<style>html,body{margin:0;background:#d9dee8;font:12px sans-serif}
+iframe{width:390px;height:760px;border:0;display:block;margin:10px;background:#fff}
+</style></head>
+<body>
+<iframe id="f1" src="tax-harvesting.html" title="a"></iframe>
+<iframe id="f2" src="year-end-tax.html" title="b"></iframe>
+<iframe id="f3" src="index.html" title="c"></iframe>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var out = [];
+    ['f1', 'f2', 'f3'].forEach(function (id) {
+      try {
+        var d = document.getElementById(id).contentDocument;
+        var de = d.documentElement;
+        var over = [];
+        var all = d.querySelectorAll('body *');
+        for (var i = 0; i < all.length; i++) {
+          var r = all[i].getBoundingClientRect();
+          if (r.width > 0 && (r.right > de.clientWidth + 1 || r.left < -1)) {
+            over.push(all[i].tagName + '.' + (all[i].className || '').toString().slice(0, 24) + '@' + Math.round(r.left) + '-' + Math.round(r.right));
+            if (over.length > 6) break;
+          }
+        }
+        out.push(id + ' sw=' + de.scrollWidth + ' ch=' + de.clientHeight + ' sh=' + de.scrollHeight + ' over=[' + over.join(', ') + ']');
+      } catch (e) { out.push(id + ' err ' + e.message); }
+    });
+    document.title = out.join(' || ');
+  }, 2600);
+});
+</script>
+</body></html>
