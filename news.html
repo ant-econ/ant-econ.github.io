@@ -18,7 +18,7 @@
 <meta property="og:title" content="뉴스·칼럼 — 오늘 시장을 숫자로 읽는 일일 칼럼">
 <meta property="og:description" content="그날 시장을 움직인 숫자 하나를 골라 수급·금리·실적으로 풀어 쓰는 일일 시장 칼럼.">
 <meta property="og:url" content="https://ant-econ.github.io/news.html">
-<meta property="og:image" content="https://ant-econ.github.io/assets/news/2026-12-10-fomc-kospi-5351.jpg">
+<meta property="og:image" content="https://ant-econ.github.io/assets/news/2026-12-11-kospi-sidecar-ai-funding-robots.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="뉴스·칼럼 — 오늘 시장을 숫자로 읽는 일일 칼럼">
 <meta name="twitter:description" content="코스피 마감 시황과 미국 주요 지표, 다음 거래일의 변수까지 숫자로 정리합니다.">
@@ -39,6 +39,13 @@
 .colfeat .cmeta span{background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-weight:700}
 .colfeat .cgo{margin-top:auto;font-size:13px;font-weight:800;color:var(--accent)}
 @media(max-width:720px){.colfeat{grid-template-columns:1fr}.colfeat .thumb{min-height:0;aspect-ratio:16/9}}
+.pastwrap{margin-top:24px}
+.pasth{font-size:15px;letter-spacing:-.02em;color:var(--muted);margin:0 0 10px}
+.pastrow{display:flex;gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--text);text-decoration:none;margin-bottom:9px;transition:.16s}
+.pastrow:hover{border-color:var(--accent);text-decoration:none}
+.pastrow .pdate{font-size:12px;font-weight:800;color:var(--accent-2);white-space:nowrap}
+.pastrow .ptit{font-size:14px;line-height:1.5;letter-spacing:-.02em}
+@media(max-width:520px){.pastrow{flex-direction:column;gap:4px}}
 </style>
 <script type="application/ld+json">
 {
@@ -62,7 +69,8 @@
   {
    "@type": "ItemList",
    "itemListElement": [
-    {"@type": "ListItem", "position": 1, "url": "https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html", "name": "연준 금리 인상에도 코스피 5,351 반등 — 삼성전자·SK하이닉스가 버틴 이유"}
+    {"@type": "ListItem", "position": 1, "url": "https://ant-econ.github.io/news/2026-12-11-kospi-sidecar-ai-funding-robots.html", "name": "코스피 매도 사이드카 -5.36% '검은 금요일' — AI 자금줄 경색 속에 로봇주만 뛴 이유"},
+    {"@type": "ListItem", "position": 2, "url": "https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html", "name": "연준 금리 인상에도 코스피 5,351 반등 — 삼성전자·SK하이닉스가 버틴 이유"}
    ]
   }
  ]
@@ -98,16 +106,24 @@
   <p class="lede">뉴스는 사건을 말하고, 숫자는 그 사건이 얼마나 컸는지를 말합니다. 그날 시장을 움직인 지표 하나를 골라 수급·금리·실적으로 나눠 쓰는 일일 칼럼입니다. 모든 글은 마감 시세와 공시·보도 기준으로 쓰고, 다음 거래일에 확인할 변수를 함께 남깁니다.</p>
 </section>
 
-<a class="colfeat" href="news/2026-12-10-fomc-kospi-5351.html">
-  <div class="thumb"><img src="assets/news/2026-12-10-fomc-kospi-5351.jpg" alt="상승 차트와 반도체 웨이퍼가 겹쳐진 트레이딩 화면 일러스트" width="1200" height="675" loading="lazy"></div>
+<a class="colfeat" href="news/2026-12-11-kospi-sidecar-ai-funding-robots.html">
+  <div class="thumb"><img src="assets/news/2026-12-11-kospi-sidecar-ai-funding-robots.jpg" alt="급락 차트가 뜬 트레이딩 모니터와 데이터센터 서버, 로봇이 함께 보이는 사무실 일러스트" width="1200" height="675" loading="lazy"></div>
   <div class="cbody">
-    <div class="ckick">최신 칼럼 · 2026년 12월 10일</div>
-    <h2>금리를 올린 날, 코스피는 1.71% 올랐다 — 삼성전자·SK하이닉스가 버틴 이유</h2>
-    <p>연준은 0.25%p 인상하고 점도표까지 올렸습니다. 그런데 코스피는 5,351.09로 마감했습니다. 빅스텝 공포를 덜어낸 케빈 워시 의장의 한 문장, 마이크론 11.11% 급등, SK하이닉스 자사주 8,944억 원이 만든 하루를 수급 표로 뜯어봤습니다.</p>
-    <div class="cmeta"><span>시장 칼럼</span><span>약 7분</span><span>FOMC · 수급 · CPI</span></div>
+    <div class="ckick">최신 칼럼 · 2026년 12월 11일</div>
+    <h2>코스피 매도 사이드카 -5.36% '검은 금요일' — AI 자금줄 경색 속에 로봇주만 뛴 이유</h2>
+    <p>개장 7분 만에 올해 35번째 매도 사이드카가 발동했습니다. 외국인이 2조 6,909억 원을 6거래일 연속 팔았고 삼성전자 -5.89%·SK하이닉스 -8.12%가 지수를 눌렀습니다. 그런데 CES 2027을 앞둔 로봇주는 상한가를 쳤습니다.</p>
+    <div class="cmeta"><span>시장 칼럼</span><span>약 7분</span><span>매도 사이드카 · 수급 · 로봇주</span></div>
     <div class="cgo">칼럼 읽기 →</div>
   </div>
 </a>
+
+<div class="pastwrap">
+  <h2 class="pasth">지난 칼럼</h2>
+  <a class="pastrow" href="news/2026-12-10-fomc-kospi-5351.html">
+    <span class="pdate">2026-12-10</span>
+    <span class="ptit">연준 금리 인상에도 코스피 5,351 반등 — 삼성전자·SK하이닉스가 버틴 이유</span>
+  </a>
+</div>
 
 <article class="card prose" style="margin-top:22px">
   <h2 style="margin-top:0">칼럼을 쓰는 기준</h2>

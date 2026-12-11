@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ant-econ.github.io/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -80,9 +80,15 @@
   </url>
   <url>
     <loc>https://ant-econ.github.io/news.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://ant-econ.github.io/news/2026-12-11-kospi-sidecar-ai-funding-robots.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.88</priority>
   </url>
   <url>
     <loc>https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html</loc>
