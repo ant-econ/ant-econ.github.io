@@ -6,8 +6,16 @@
     <description>미국주식 양도소득세·배당소득세·ISA·연금·환율·평단가·ETF 비용을 직접 계산하는 무료 금융 계산기와 2026년 기준 세법 가이드</description>
     <language>ko</language>
     <copyright>주식하는 개구리 계산기</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 18:10:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 18:10:00 +0900</lastBuildDate>
     <atom:link href="https://ant-econ.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>국제유가 6% 급락에 나스닥·반도체 +4% 반등…월요일 코스피, 반전 신호일까?</title>
+      <link>https://ant-econ.github.io/news/2026-12-12-oil-drop-nasdaq-semiconductor-rebound.html</link>
+      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-12-oil-drop-nasdaq-semiconductor-rebound.html</guid>
+      <description>필라델피아 반도체지수가 4.24% 오른 9,167.84, 나스닥은 1.09% 오른 23,587.96에 마감했습니다. 브렌트유는 6.00% 빠진 84.77달러, WTI는 77.20달러로 8월 초 이후 최저치입니다. 마이크론·브로드컴 급등과 국내 휘발유 최고가격 60원 인하, 매파 연준과 1,327.7원 환율까지 월요일 코스피의 두 숫자를 숫자로 정리했습니다.</description>
+      <category>시장 칼럼</category>
+      <pubDate>Sat, 12 Dec 2026 18:10:00 +0900</pubDate>
+    </item>
     <item>
       <title>코스피 매도 사이드카 -5.36% '검은 금요일' — AI 자금줄 경색 속에 로봇주만 뛴 이유</title>
       <link>https://ant-econ.github.io/news/2026-12-11-kospi-sidecar-ai-funding-robots.html</link>
