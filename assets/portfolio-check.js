@@ -20,6 +20,8 @@
     RE:    { label: '부동산',     color: '#a855f7' },
     ETF:   { label: 'ETF·지수',   color: '#475569' },
     BOND:  { label: '채권',       color: '#94a3b8' },
+    CASH:  { label: '현금성·초단기채', color: '#14b8a6' },
+    GOLD:  { label: '금·원자재',  color: '#eab308' },
     ETC:   { label: '기타',       color: '#94a3b8' }
   };
 
@@ -49,7 +51,7 @@
 
   var state = {
     stocks: [], bySym: {}, holdings: [], mode: 'pct',
-    fx: 1342.77, bm: null, asOf: '', lastReport: null
+    fx: 1342.77, bm: null, asOf: '', lastReport: null, meta: null
   };
 
   function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[,\s%$원]/g, '')); return isFinite(n) ? n : 0; }
@@ -71,7 +73,9 @@
         state.bm = d.benchmarks;
         state.fx = (d.fx && d.fx.USDKRW) || 1342.77;
         state.asOf = d.asOf || '';
-        el('pcDataNote').textContent = '기준일 ' + state.asOf + ' · 수록 종목 ' + state.stocks.length + '개 · 환율 ' + num3(state.fx, 2) + '원/$';
+        state.meta = d;
+        el('pcDataNote').textContent = '시세 기준일 ' + state.asOf + ' · 수록 ' + state.stocks.length + '종목 · 환율 ' + num3(state.fx, 2) + '원/$';
+        if (window.PCX) window.PCX.init(d);
         el('pcCount').textContent = state.stocks.length;
         wire();
         var fromUrl = readHash();
@@ -98,6 +102,7 @@
       per: s.per, pbr: s.pbr, psr: s.psr, div: s.div, beta: s.beta, custom: false,
       raw: weight == null ? 10 : weight, unit: 'pct'
     };
+    ['region', 'ac', 'fx', 'vol', 'ret1y', 'bUS', 'bKR', 'bRate', 'divM', 'ticker', 'priceDate'].forEach(function (k) { h[k] = s[k] == null ? null : s[k]; });
     return h;
   }
 
@@ -207,7 +212,8 @@
   var aliasMap = {
     '삼전': '005930', '하이닉스': '000660', '닉스': '000660', '엔비': 'NVDA', '테슬': 'TSLA',
     '구글': 'GOOGL', '알파벳': 'GOOGL', '마소': 'MSFT', '애플': 'AAPL', '아마존': 'AMZN',
-    '메타': 'META', '브로드컴': 'AVGO', '티에스엠씨': 'TSM', '코카콜라': 'KO', '제이피': 'JPM'
+    '메타': 'META', '브로드컴': 'AVGO', '티에스엠씨': 'TSM', '코카콜라': 'KO', '제이피': 'JPM',
+    '에스앤피': 'VOO', 'sp500': 'VOO', '나스닥100': 'QQQ', '슈드': 'SCHD', '제피': 'JEPI', '티큐': 'TQQQ', '버크셔': 'BRK-B'
   };
 
   function search(q) {
@@ -219,6 +225,7 @@
       return (s.name || '').toLowerCase().indexOf(q) >= 0 ||
         (s.sym || '').toLowerCase().indexOf(q) >= 0 ||
         (s.ticker || '').toLowerCase().indexOf(q) >= 0 ||
+        (s.theme || '').toLowerCase().indexOf(q) >= 0 ||
         (key && s.sym === key);
     });
     out.sort(function (a, b) {
@@ -248,7 +255,7 @@
         '<span class="mkt ' + (s.market === 'KR' ? 'kr' : 'us') + '">' + (s.market === 'KR' ? '국내' : '미국') + '</span>' +
         '<b>' + esc(s.name) + '</b><span class="tick">' + esc(s.sym) + '</span>' +
         '<span class="sec">' + sec.label + (s.theme && s.theme !== '기타' ? ' · ' + s.theme : '') + '</span>' +
-        '<span class="pers">' + (s.per ? 'PER ' + num3(s.per) : 'PER —') + '</span></button>';
+        '<span class="pers">' + (s.per ? 'PER ' + num3(s.per) : (s.div != null ? '배당 ' + num3(s.div, 1) + '%' : '—')) + '</span></button>';
     }).join('') + '<div class="sres hint">＋ 목록에 없으면 <button type="button" class="linkbtn" id="pcGoCustom2">직접 입력</button></div>';
     box.classList.add('open');
     var b2 = el('pcGoCustom2');
@@ -275,6 +282,7 @@
     if (!name) { el('pcCustomName').focus(); return; }
     var market = el('pcCustomMarket').value;
     var sector = el('pcCustomSector').value;
+    var ac = el('pcCustomAc').value, ccy = el('pcCustomCcy').value;
     var h = {
       code: 'C' + (state.holdings.length + 1) + '-' + name.slice(0, 6),
       name: name, market: market, sector: sector, theme: '직접 입력',
@@ -282,17 +290,35 @@
       pbr: num(el('pcCustomPbr').value) || null,
       psr: num(el('pcCustomPsr').value) || null,
       div: num(el('pcCustomDiv').value) || null,
-      beta: null, custom: true, raw: 10, unit: 'pct'
+      beta: null, custom: true, raw: 10, unit: 'pct',
+      ac: ac, fx: ccy === 'usd' ? 1 : 0, region: market, volIn: num(el('pcCustomVol').value) || null
     };
-    if (state.mode === 'money') { h.unit = (market === 'US' ? 'usd' : 'krw'); h.raw = defaultAmt(h.unit); }
+    if (state.mode === 'money') { h.unit = (ccy === 'usd' ? 'usd' : 'krw'); h.raw = defaultAmt(h.unit); }
     state.holdings.push(h);
-    ['pcCustomName', 'pcCustomPer', 'pcCustomPbr', 'pcCustomPsr', 'pcCustomDiv'].forEach(function (id) { el(id).value = ''; });
+    ['pcCustomName', 'pcCustomPer', 'pcCustomPbr', 'pcCustomPsr', 'pcCustomDiv', 'pcCustomVol'].forEach(function (id) { el(id).value = ''; });
     el('pcCustom').hidden = true;
     clearSearch();
     render();
   }
 
   /* ---------- diagnosis ---------- */
+  var BASKET = { ETF: 1, BOND: 1, CASH: 1, GOLD: 1 };
+  // ETF·채권·현금성 등 '바구니' 상품은 여러 종목을 담고 있으므로 집중도(HHI)를 구성 종목 수만큼 나눠 계산(유효 종목 수 가정치)
+  function lookK(h) {
+    var ac = h.ac || (h.sector === 'ETF' ? 'etf' : h.sector === 'BOND' ? 'bond' : h.sector === 'CASH' ? 'cash' : h.sector === 'GOLD' ? 'gold' : 'stock');
+    var th = h.theme || '';
+    if (h.custom) return ac === 'etf' ? 10 : ac === 'bond' ? 5 : ac === 'cash' || ac === 'gold' ? 3 : 1;
+    if (ac === 'reit') return th === '리츠ETF' ? 15 : 1;
+    if (ac === 'stock') return 1;
+    if (ac === 'bond') return 10;
+    if (ac === 'cash' || ac === 'gold') return 3;
+    if (/레버리지|인버스/.test(th)) return 4;
+    if (/반도체ETF|2차전지ETF/.test(th)) return 6;
+    if (/커버드콜/.test(th)) return 10;
+    if (th === '성장ETF') return 15;
+    return 20;
+  }
+
   function gradeOf(p) {
     if (p == null) return { key: 'na', label: '판단불가', cls: 'na' };
     if (p <= -0.25) return { key: 'low', label: '저평가', cls: 'low' };
@@ -308,14 +334,15 @@
     if (!H.length) return null;
 
     var n = H.length;
-    var hhi = H.reduce(function (a, x) { return a + x.w * x.w; }, 0);
+    var hhi = H.reduce(function (a, x) { return a + x.w * x.w / lookK(x.h); }, 0);
     var effN = hhi > 0 ? 1 / hhi : 0;
+    var topL = H.reduce(function (a, x) { return Math.max(a, x.w / lookK(x.h)); }, 0);
 
     var sorted = H.slice().sort(function (a, b) { return b.w - a.w; });
     function sumTop(k) { return sorted.slice(0, k).reduce(function (a, x) { return a + x.w; }, 0); }
 
-    var krW = H.filter(function (x) { return x.h.market === 'KR'; }).reduce(function (a, x) { return a + x.w; }, 0);
-    var usW = H.filter(function (x) { return x.h.market === 'US'; }).reduce(function (a, x) { return a + x.w; }, 0);
+    var krW = H.filter(function (x) { return (x.h.region || x.h.market) === 'KR'; }).reduce(function (a, x) { return a + x.w; }, 0);
+    var usW = H.filter(function (x) { return (x.h.region || x.h.market) === 'US'; }).reduce(function (a, x) { return a + x.w; }, 0);
 
     // sectors & themes
     var secW = {}, thW = {};
@@ -373,19 +400,19 @@
     var betaLabel = betaW == null ? '—' : (betaW < 0.8 ? '저변동' : betaW < 1.2 ? '시장 평균' : betaW < 1.8 ? '고변동' : '초고변동');
 
     // sector balance (ETF·채권 제외)
-    var coreSec = secList.filter(function (s) { return s.key !== 'ETF' && s.key !== 'BOND'; });
+    var coreSec = secList.filter(function (s) { return !BASKET[s.key]; });
     var topSec = coreSec[0] || secList[0];
-    var defensive = ['CYD', 'HLTH', 'UTIL', 'BOND'].reduce(function (a, k) { return a + (secW[k] || 0); }, 0);
-    var etfW = (secW['ETF'] || 0) + (secW['BOND'] || 0);
+    var defensive = ['CYD', 'HLTH', 'UTIL', 'BOND', 'CASH', 'GOLD'].reduce(function (a, k) { return a + (secW[k] || 0); }, 0);
+    var etfW = (secW['ETF'] || 0) + (secW['BOND'] || 0) + (secW['CASH'] || 0) + (secW['GOLD'] || 0);
     var topTheme = thList[0];
 
     // ---- score ----
     var dScore = clamp((effN - 1) / 9, 0, 1) * 100;
-    if (sumTop(1) > 0.5) dScore *= 0.65;
-    else if (sumTop(1) > 0.4) dScore *= 0.85;
-    if (n <= 2) dScore = Math.min(dScore, 35);
+    if (topL > 0.5) dScore *= 0.65;
+    else if (topL > 0.4) dScore *= 0.85;
+    if (n <= 2 && effN < 3) dScore = Math.min(dScore, 35);
     var vScore = avgPrem == null ? 50 : clamp(50 - 55 * avgPrem, 0, 100);
-    var topShare = topSec ? topSec.w : 1;
+    var topShare = coreSec.length ? topSec.w : 0.2;
     var bScore = clamp(100 - Math.max(0, topShare - 0.25) * 150, 10, 100);
     if (krW > 0.99 || usW > 0.99) bScore -= 8;
     if (defensive >= 0.15) bScore = Math.min(100, bScore + 8);
@@ -408,7 +435,7 @@
     else if (chipW >= 0.55) p = { name: regionWord + '반도체 집중형', desc: '반도체·장비 테마가 절반 이상입니다. 메모리 업황과 AI 설비투자 사이클이 수익률을 거의 전부 결정하는 구조입니다.' };
     else if (itW >= 0.6 && techThemeW >= 0.45) p = { name: regionWord + '기술주 성장형', desc: '정보기술·플랫폼이 대부분입니다. 성장 기대가 큰 만큼 금리와 실적 전망에 민감하게 반응합니다.' };
     else if (divW >= 2.5 && (betaW || 1) < 1.1) p = { name: regionWord + '배당·방어형', desc: '배당수익률이 높고 변동성이 낮은 구성입니다. 지수 하락기에 상대적으로 버티며 현금 흐름을 만듭니다.' };
-    else if (sumTop(1) >= 0.4) p = { name: '한 종목 의존형', desc: '상위 한 종목이 포트폴리오의 절반 가까이를 차지합니다. 그 종목의 실적·악재가 전체 수익률을 좌우합니다.' };
+    else if (topL >= 0.4) p = { name: '한 종목 의존형', desc: '상위 한 종목이 포트폴리오의 절반 가까이를 차지합니다. 그 종목의 실적·악재가 전체 수익률을 좌우합니다.' };
     else if (effN >= 7 && topShare < 0.32 && (betaW || 1) <= 1.2) p = { name: '분산형 코어 포트폴리오', desc: '종목 수와 섹터가 고르게 퍼져 있고 변동성도 시장 수준입니다. 오래 들고 가기 좋은 구조입니다.' };
     else p = { name: '균형 성장형', desc: '성장주와 방어주, 국내와 미국이 섞여 있습니다. 어느 한쪽으로 크게 치우치지 않은 중간 성격입니다.' };
 
@@ -431,9 +458,12 @@
 
     // ---- warnings & suggestions ----
     var warn = [];
-    if (sumTop(1) >= 0.4) warn.push({ t: '단일 종목 집중', d: sorted[0].h.name + ' 한 종목이 ' + pct(sumTop(1)) + '입니다. 보통 한 종목은 20~25% 이하로 두는 것이 안전합니다.' });
+    if (topL >= 0.4) warn.push({ t: '단일 종목 집중', d: sorted[0].h.name + ' 한 종목이 ' + pct(sumTop(1)) + '입니다. 보통 한 종목은 20~25% 이하로 두는 것이 안전합니다.' });
     if (topSec && topSec.w >= 0.45 && topSec.key !== 'ETF') warn.push({ t: '섹터 쏠림', d: topSec.label + ' 섹터가 ' + pct(topSec.w) + '입니다. 같은 업황을 공유해 함께 움직일 가능성이 큽니다.' });
-    if (topTheme && topTheme.w >= 0.45) warn.push({ t: '테마 중복', d: topTheme.key + ' 테마가 ' + pct(topTheme.w) + '입니다. 종목 수가 많아도 같은 재료로 같이 흔들립니다.' });
+    var basketTh = {};
+    H.forEach(function (x) { if (BASKET[x.h.sector]) basketTh[x.h.theme || '기타'] = 1; });
+    var topThemeCore = thList.filter(function (t) { return !basketTh[t.key]; })[0];
+    if (topThemeCore && topThemeCore.w >= 0.45) warn.push({ t: '테마 중복', d: topThemeCore.key + ' 테마가 ' + pct(topThemeCore.w) + '입니다. 종목 수가 많아도 같은 재료로 같이 흔들립니다.' });
     if (krW >= 0.85) warn.push({ t: '국내 단일 시장', d: '국내 비중 ' + pct(krW) + '. 원화 자산만 있으면 환율·정책 리스크를 분산할 수 없습니다.' });
     if (usW >= 0.85) warn.push({ t: '해외 단일 시장', d: '미국 비중 ' + pct(usW) + '. 달러 자산만 있으면 환율 하락 시 원화 평가액이 줄어듭니다.' });
     if ((betaW || 0) >= 1.5) warn.push({ t: '변동성 높음', d: '가중 베타 ' + num3(betaW, 2) + '. 시장이 10% 빠지면 이 포트폴리오는 그보다 더 크게 흔들릴 수 있습니다.' });
@@ -547,7 +577,7 @@
     var perM = r.metrics.filter(function (m) { return m.key === 'per'; })[0] || {};
 
     /* 1) 단일 종목·상위 종목 과집중 (지수 ETF·채권은 바구니라 개별 종목 리스크에서 제외) */
-    var nonEtf = r.sorted.filter(function (x) { return x.h.sector !== 'ETF' && x.h.sector !== 'BOND'; });
+    var nonEtf = r.sorted.filter(function (x) { return !BASKET[x.h.sector]; });
     var bigStock = nonEtf[0] || null;
     if (bigStock && bigStock.w > 0.25) {
       var urgentC = (bigStock.w >= 0.4 || hhiPts >= 4000);
@@ -581,7 +611,7 @@
     }
 
     /* 2) 섹터·테마 쏠림 (ETF·채권은 업종 판단에서 제외) */
-    var coreSecs = r.secList.filter(function (s) { return s.key !== 'ETF' && s.key !== 'BOND'; });
+    var coreSecs = r.secList.filter(function (s) { return !BASKET[s.key]; });
     var topCore = coreSecs[0] || null;
     if (topCore && topCore.w >= 0.45) {
       var urgentS = (topCore.w >= 0.6 || (r.itW >= 0.7));
@@ -875,6 +905,7 @@
   }
 
   function radarAxes(r) {
+    if (window.PCX && window.PCX.axes) { var ax = window.PCX.axes(r); if (ax) return ax; }
     return [
       { label: '분산성', score: r.scores.d, basis: '실질 ' + num3(r.effN) + '종목 · 상위 1종목 ' + pctx(r.top1) },
       { label: '밸류에이션', score: r.avgPrem == null ? null : r.scores.v,
@@ -917,7 +948,7 @@
       return '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 3).toFixed(1) + '" text-anchor="middle" class="rlab">' + a.label + '</text>' +
         '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 10).toFixed(1) + '" text-anchor="middle" class="rnum">' + (a.score == null ? '—' : a.score + '점') + '</text>';
     }).join('');
-    return '<svg class="radar" viewBox="0 0 300 246" role="img" aria-label="포트폴리오 5축 레이더 차트">' +
+    return '<svg class="radar" viewBox="0 0 300 246" role="img" aria-label="포트폴리오 6축 레이더 차트">' +
       ring(0.33) + ring(0.66) + ring(1) + spokes + shape + dots + labels + '</svg>';
   }
 
@@ -1087,7 +1118,7 @@
     var valMain = r.avgPrem == null ? '밸류에이션 판단 불가' : premTxt + ' ' + r.valGrade.label;
     var valSub = r.metrics.filter(function (m) { return m.mine != null; })
       .map(function (m) { return m.label + ' ' + num3(m.mine) + m.unit; }).join(' · ') || 'PER·PBR이 있는 종목이 적습니다';
-    var coreSecs = r.secList.filter(function (s) { return s.key !== 'ETF' && s.key !== 'BOND'; });
+    var coreSecs = r.secList.filter(function (s) { return !BASKET[s.key]; });
     var secTop3 = coreSecs.slice(0, 3).reduce(function (a, s) { return a + s.w; }, 0);
     var topW = r.topSec ? r.topSec.w : 0;
     var secCls = topW >= 0.6 ? 'bad' : topW >= 0.45 ? 'warn' : topW >= 0.3 ? 'mid' : 'good';
@@ -1104,7 +1135,7 @@
     var axes = radarAxes(r);
     var radarCard =
       '<section class="card rep-card wide radar-card">' +
-      '<h3><span class="h3badge dot">◎</span>5축 레이더<span class="h3sub">포트폴리오 성격 한눈에</span></h3>' +
+      '<h3><span class="h3badge dot">◎</span>6축 레이더<span class="h3sub">포트폴리오 성격 한눈에</span></h3>' +
       '<div class="radarwrap"><div class="radarbox">' + radarSvg(axes) + '</div>' +
       '<ul class="radarleg">' + axes.map(function (a) {
         return '<li><span class="rl">' + a.label + '</span>' +
@@ -1112,7 +1143,7 @@
           '<i><u style="width:' + clamp(a.score || 0, 0, 100) + '%"></u></i>' +
           '<span class="rb">' + esc(a.basis) + '</span></li>';
       }).join('') + '</ul></div>' +
-      '<p class="miniline muted">5축은 종합 점수와 같은 데이터에서 계산했습니다. <b>배당 매력</b>은 가중 배당수익률이 시장 평균과 같으면 50점, 두 배면 100점이 되도록, <b>안정성</b>은 가중 베타 0.5 이하를 100점·2.5 이상을 0점으로 두고 계산합니다. 축마다 근거 수치를 함께 봐 주세요.</p>' +
+      '<p class="miniline muted">6축은 실제 시세 데이터(최근 1~3년)로 계산했습니다. <b>변동성 방어력</b>은 종목 간 상관계수를 반영한 포트폴리오 연 변동성이 8% 이하면 100점·35% 이상이면 0점, <b>배당·현금흐름</b>은 시장 평균 배당수익률 대비(평균=50점·두 배=100점), <b>환·지역 균형</b>은 국내·미국 분산과 달러 노출(40% 안팎이 만점) 기준, <b>성장·성과</b>는 최근 1년 수익률이 같은 지역 시장 수익률과 같으면 50점입니다. 과거 성과는 미래 수익을 보장하지 않으며, 축마다 근거 수치를 함께 봐 주세요.</p>' +
       '</section>';
 
     var html =
@@ -1202,10 +1233,13 @@
 
       '<div class="card sharecard">' +
       '<h3>결과 공유하기</h3>' +
-      '<p class="miniline">구성과 비중이 링크에 담깁니다. 받는 사람은 같은 화면에서 바로 진단 결과를 봅니다.</p>' +
+      '<p class="miniline">구성과 비중이 링크에 담깁니다. 받는 사람은 같은 화면에서 바로 진단 결과를 봅니다. 아래 카드는 이미지로 저장해 X·카카오톡·커뮤니티에 올릴 수 있습니다.</p>' +
+      '<div class="pcx-card-wrap" id="pcCardWrap"></div>' +
       '<div class="sharebtns">' +
       '<button type="button" class="btn primary" id="pcCopyLink">🔗 링크 복사</button>' +
       '<button type="button" class="btn" id="pcCopyText">📝 텍스트 요약 복사</button>' +
+      '<button type="button" class="btn" id="pcSaveImg">🖼 결과 카드 PNG 저장</button>' +
+      '<button type="button" class="btn" id="pcShareNative">📤 공유하기</button>' +
       '<button type="button" class="btn ghost" id="pcReset">처음부터 다시</button>' +
       '</div>' +
       '<div class="toast" id="pcToast" role="status" aria-live="polite"></div>' +
@@ -1221,6 +1255,7 @@
     box.hidden = false;
     state.lastReport = r;
     wireShare();
+    if (window.PCX) { try { window.PCX.afterReport(r, box); } catch (err) { if (window.console) console.error(err); } }
     if (scroll !== false) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1228,7 +1263,8 @@
   function encodeState() {
     var w = weights();
     var parts = state.holdings.map(function (h, i) {
-      var id = h.custom ? ('N' + encodeURIComponent(h.name) + '|' + h.sector + '|' + [h.per, h.pbr, h.psr].map(function (v) { return v == null ? '' : v; }).join(':') + '|' + (h.market)) : h.code;
+      var id = h.custom ? ('N' + encodeURIComponent(h.name) + '|' + h.sector + '|' + [h.per, h.pbr, h.psr].map(function (v) { return v == null ? '' : v; }).join(':') + '|' + (h.market) +
+        '|' + (h.ac || '') + '|' + (h.fx == null ? '' : h.fx) + '|' + (h.volIn == null ? '' : h.volIn) + '|' + (h.div == null ? '' : h.div)) : h.code;
       return id + ':' + (w[i] * 1000).toFixed(0);
     });
     try { return btoa(unescape(encodeURIComponent(parts.join(',')))).replace(/=+$/, ''); } catch (e) { return ''; }
@@ -1248,11 +1284,13 @@
         var i = tok.lastIndexOf(':');
         if (i < 0) return;
         var id = tok.slice(0, i), wv = num(tok.slice(i + 1)) / 1000;
-        if (id.charAt(0) === 'N') {
+        if (id.charAt(0) === 'N' && id.indexOf('|') > 0) {
           var f = decodeURIComponent(id.slice(1)).split('|');
           var v = (f[2] || '').split(':');
           out.push({ code: 'C-' + f[0], name: f[0], market: f[3] || 'KR', sector: f[1] || 'ETC', theme: '직접 입력',
-            per: num(v[0]) || null, pbr: num(v[1]) || null, psr: num(v[2]) || null, div: null, beta: null, custom: true, raw: wv * 100, unit: 'pct' });
+            per: num(v[0]) || null, pbr: num(v[1]) || null, psr: num(v[2]) || null, div: f[7] ? (num(f[7]) || null) : null, beta: null, custom: true, raw: wv * 100, unit: 'pct',
+            ac: f[4] || (f[1] === 'ETF' ? 'etf' : f[1] === 'BOND' ? 'bond' : 'stock'), fx: f[5] === '' || f[5] == null ? ((f[3] || 'KR') === 'US' ? 1 : 0) : num(f[5]),
+            region: f[3] || 'KR', volIn: f[6] ? (num(f[6]) || null) : null });
         } else {
           var h = makeHolding(id, wv * 100);
           if (h) out.push(h);
@@ -1272,6 +1310,7 @@
     }).join(' / ') + ' → ' + r.valGrade.label);
     L.push('· 섹터: ' + (r.topSec ? r.topSec.label + ' ' + pct(r.topSec.w) : '—'));
     L.push('· 지역: 국내 ' + pct(r.krW) + ' / 미국 ' + pct(r.usW));
+    if (window.PCX && window.PCX.textLines) window.PCX.textLines(r).forEach(function (l) { L.push(l); });
     L.push(location.origin + location.pathname + '?p=' + encodeState());
     return L.join('\n');
   }
@@ -1314,7 +1353,7 @@
     try {
       localStorage.setItem('ant-portfolio-check', JSON.stringify({
         mode: state.mode,
-        h: state.holdings.map(function (h) { return { code: h.code, name: h.name, market: h.market, sector: h.sector, theme: h.theme, per: h.per, pbr: h.pbr, psr: h.psr, div: h.div, beta: h.beta, custom: h.custom, raw: h.raw, unit: h.unit }; })
+        h: state.holdings.map(function (h) { return { code: h.code, name: h.name, market: h.market, sector: h.sector, theme: h.theme, per: h.per, pbr: h.pbr, psr: h.psr, div: h.div, beta: h.beta, custom: h.custom, raw: h.raw, unit: h.unit, ac: h.ac, fx: h.fx, region: h.region, volIn: h.volIn }; })
       }));
     } catch (e) {}
   }
@@ -1325,7 +1364,13 @@
       if (!raw) return;
       var d = JSON.parse(raw);
       if (d.mode === 'money') state.mode = 'money';
-      state.holdings = (d.h || []).filter(function (h) { return h && h.name; });
+      state.holdings = (d.h || []).filter(function (h) { return h && h.name; }).map(function (h) {
+        if (!h.custom) {
+          var fresh = makeHolding(h.code, h.raw);   // 저장해 둔 값 대신 최신 데이터로 갱신
+          if (fresh) { fresh.unit = h.unit; fresh.raw = h.raw; return fresh; }
+        }
+        return h;
+      });
       if (state.holdings.length) render();
       syncModeBtns();
     } catch (e) {}
@@ -1425,6 +1470,13 @@
       if (el('pcCustom').hidden) openCustom(''); else el('pcCustom').hidden = true;
     };
     el('pcCustomSave').onclick = addCustom;
+    var AC_SECTOR = { etf: 'ETF', bond: 'BOND', cash: 'CASH', gold: 'GOLD', reit: 'RE' };
+    el('pcCustomMarket').onchange = function () { el('pcCustomCcy').value = this.value === 'US' ? 'usd' : 'krw'; };
+    el('pcCustomAc').onchange = function () { if (AC_SECTOR[this.value]) el('pcCustomSector').value = AC_SECTOR[this.value]; };
+    el('pcCustomSector').onchange = function () {
+      var m = { ETF: 'etf', BOND: 'bond', CASH: 'cash', GOLD: 'gold', RE: 'reit' }[this.value];
+      el('pcCustomAc').value = m || 'stock';
+    };
     el('pcCustomCancel').onclick = function () { el('pcCustom').hidden = true; };
 
     el('pcRun').onclick = function () { run(true); };
@@ -1452,6 +1504,13 @@
     // 초기 render()는 load()의 두 경로(URL 복원/기기 저장 복원)에서 호출한다.
     // 여기서 먼저 render()하면 save()가 빈 목록을 덮어써 저장된 구성이 사라진다.
   }
+
+  window.PCCore = {
+    state: state, makeHolding: makeHolding, stockByCode: stockByCode, diagnose: diagnose, weightsOf: weightsOf,
+    render: render, run: run, syncModeBtns: syncModeBtns, moneyTotal: moneyTotal, dividendData: dividendData,
+    encodeState: encodeState, toast: toast, copy: copy, SECTOR: SECTOR, lookK: lookK,
+    rerun: function () { var r = diagnose(); if (r && !el('pcReport').hidden) renderReport(r, false); }
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     el('pcPresets').innerHTML = PRESETS.map(function (p) {
