@@ -6,8 +6,16 @@
     <description>미국주식 양도소득세·배당소득세·ISA·연금·환율·평단가·ETF 비용을 직접 계산하는 무료 금융 계산기와 2026년 기준 세법 가이드</description>
     <language>ko</language>
     <copyright>주식하는 개구리 계산기</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 18:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0900</lastBuildDate>
     <atom:link href="https://ant-econ.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>야간선물 +1.99%·반도체지수 +4.24%: 월요일 되돌림은 얼마나 가능할까</title>
+      <link>https://ant-econ.github.io/news/2026-12-14-night-futures-semiconductor-rebound.html</link>
+      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-14-night-futures-semiconductor-rebound.html</guid>
+      <description>코스피는 11일 5,064.32로 하루 286.77p(-5.36%) 빠졌고, 급락 전 종가는 5,351.09였어요. 야간선물 +1.99%를 그대로 적용하면 약 5,165로, 낙폭의 약 35%만 되돌리는 수준이에요. 필라델피아 반도체지수 +4.24%가 한국 반도체주에 얼마나 전달되는지가 오늘 첫 30분의 관전 포인트예요.</description>
+      <category>시장 칼럼</category>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0900</pubDate>
+    </item>
     <item>
       <title>오픈AI 1,700조 IPO 승부수에 삼성전자·리벨리온 3,000억 베팅까지…이번 주 코스피 5,000선 가를 변수 4가지</title>
       <link>https://ant-econ.github.io/news/2026-12-13-openai-ipo-samsung-rebellions-kospi-week.html</link>
