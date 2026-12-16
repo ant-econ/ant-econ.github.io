@@ -6,48 +6,8 @@
     <description>미국주식 양도소득세·배당소득세·ISA·연금·환율·평단가·ETF 비용을 직접 계산하는 무료 금융 계산기와 2026년 기준 세법 가이드</description>
     <language>ko</language>
     <copyright>주식하는 개구리 계산기</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 08:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:00:00 +0900</lastBuildDate>
     <atom:link href="https://ant-econ.github.io/rss.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>야간선물 +1.99%·반도체지수 +4.24%: 월요일 되돌림은 얼마나 가능할까</title>
-      <link>https://ant-econ.github.io/news/2026-12-14-night-futures-semiconductor-rebound.html</link>
-      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-14-night-futures-semiconductor-rebound.html</guid>
-      <description>코스피는 11일 5,064.32로 하루 286.77p(-5.36%) 빠졌고, 급락 전 종가는 5,351.09였어요. 야간선물 +1.99%를 그대로 적용하면 약 5,165로, 낙폭의 약 35%만 되돌리는 수준이에요. 필라델피아 반도체지수 +4.24%가 한국 반도체주에 얼마나 전달되는지가 오늘 첫 30분의 관전 포인트예요.</description>
-      <category>시장 칼럼</category>
-      <pubDate>Mon, 14 Dec 2026 08:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>오픈AI 1,700조 IPO 승부수에 삼성전자·리벨리온 3,000억 베팅까지…이번 주 코스피 5,000선 가를 변수 4가지</title>
-      <link>https://ant-econ.github.io/news/2026-12-13-openai-ipo-samsung-rebellions-kospi-week.html</link>
-      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-13-openai-ipo-samsung-rebellions-kospi-week.html</guid>
-      <description>오픈AI가 내년 상반기 IPO를 서두르는 가운데 4분기 기업용 매출이 목표를 42% 밑돌았습니다. 삼성전자는 AI 추론용 NPU 팹리스 리벨리온에 3,000억 원 투자(기업가치 5조 원)를 검토 중입니다. 5,064.32까지 밀린 코스피가 5,000선을 지킬 이번 주 오라클·마이크론 실적과 PPI·ECB·BOE·BOJ 금리 결정 일정을 숫자로 정리했습니다.</description>
-      <category>시장 칼럼</category>
-      <pubDate>Sun, 13 Dec 2026 18:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>국제유가 6% 급락에 나스닥·반도체 +4% 반등…월요일 코스피, 반전 신호일까?</title>
-      <link>https://ant-econ.github.io/news/2026-12-12-oil-drop-nasdaq-semiconductor-rebound.html</link>
-      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-12-oil-drop-nasdaq-semiconductor-rebound.html</guid>
-      <description>필라델피아 반도체지수가 4.24% 오른 9,167.84, 나스닥은 1.09% 오른 23,587.96에 마감했습니다. 브렌트유는 6.00% 빠진 84.77달러, WTI는 77.20달러로 8월 초 이후 최저치입니다. 마이크론·브로드컴 급등과 국내 휘발유 최고가격 60원 인하, 매파 연준과 1,327.7원 환율까지 월요일 코스피의 두 숫자를 숫자로 정리했습니다.</description>
-      <category>시장 칼럼</category>
-      <pubDate>Sat, 12 Dec 2026 18:10:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>코스피 매도 사이드카 -5.36% '검은 금요일' — AI 자금줄 경색 속에 로봇주만 뛴 이유</title>
-      <link>https://ant-econ.github.io/news/2026-12-11-kospi-sidecar-ai-funding-robots.html</link>
-      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-11-kospi-sidecar-ai-funding-robots.html</guid>
-      <description>코스피가 5.36% 내린 5,064.32에 마감했습니다. 개장 7분 만인 오전 9시 7분 올해 35번째 매도 사이드카가 발동했고, 외국인은 2조 6,909억 원을 6거래일 연속 순매도했습니다. 엔스케일·로언 디지털의 데이터센터 공사 중단이 부른 필라델피아 반도체지수 4.69% 급락과, 그날 상한가를 친 CES 2027 로봇주를 수급 표로 정리했습니다.</description>
-      <category>시장 칼럼</category>
-      <pubDate>Fri, 11 Dec 2026 18:10:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>금리를 올린 날, 코스피는 1.71% 올랐다 — 삼성전자·SK하이닉스가 버틴 이유</title>
-      <link>https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html</link>
-      <guid isPermaLink="true">https://ant-econ.github.io/news/2026-12-10-fomc-kospi-5351.html</guid>
-      <description>연준이 기준금리를 0.25%p 올리고 점도표까지 올린 날, 코스피는 1.71% 오른 5,351.09에 마감했습니다. 빅스텝 우려를 덜어낸 케빈 워시 의장의 발언, 마이크론 11.11%·브로드컴 AI 매출 245%, SK하이닉스 자사주 8,944억 원 수급을 숫자로 뜯어봤습니다. 다음 변수는 오늘 밤 10시 30분 미국 11월 CPI.</description>
-      <category>시장 칼럼</category>
-      <pubDate>Thu, 10 Dec 2026 18:30:00 +0900</pubDate>
-    </item>
     <item>
       <title>해외주식 양도세 250만 원 막차 — 12월 29일 전 손실 얼마나 팔아야 하나</title>
       <link>https://ant-econ.github.io/tax-harvesting.html</link>
