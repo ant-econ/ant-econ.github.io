@@ -315,10 +315,168 @@ def fx_daily():
         return {}, None
 
 
-def regular_bars(market, day, bars):
-    """확장장 봉 중 정규장 시간대(현지 시각 기준 open~close)에 속한 봉만 고른다."""
+def hms(txt):
+    p = txt.split(":")
+    return int(p[0]) * 3600 + int(p[1]) * 60
+
+
+def add_minutes(hm, minutes):
+    total = hms(hm) // 60 + minutes
+    total %= 24 * 60
+    return "%02d:%02d" % (total // 60, total % 60)
+
+
+def default_hours(market):
     m = MARKET_META[market]
-    o, c = hms(m["open"]), hms(m["close"])
+    return {
+        "open": m["open"],
+        "close": m["close"],
+        "last_bar": m["last_bar"],
+        "early": False,
+    }
+
+
+def _period_rows(meta):
+    """야후 tradingPeriods에서 정규장 구간 목록을 꺼낸다. KR은 list, US는 dict."""
+    tp = (meta or {}).get("tradingPeriods")
+    if isinstance(tp, dict):
+        rows = tp.get("regular") or []
+    elif isinstance(tp, list):
+        rows = tp
+    else:
+        rows = []
+    out = []
+    for item in rows:
+        if isinstance(item, list) and item:
+            p = item[0]
+        elif isinstance(item, dict):
+            p = item
+        else:
+            continue
+        if p and p.get("start") and p.get("end"):
+            out.append(p)
+    return out
+
+
+def trading_hours_by_day(meta, market):
+    """야후가 알려 준 날짜별 정규장 시작·종료. 조기 마감이면 공식 마감보다 이르다."""
+    hours = {}
+    fallback_off = int((meta or {}).get("gmtoffset") or 0) // 60
+    for p in _period_rows(meta):
+        off = int(p.get("gmtoffset") or (meta or {}).get("gmtoffset") or 0) // 60
+        if not off:
+            off = fallback_off
+        start = to_local(int(p["start"]), off)
+        end = to_local(int(p["end"]), off)
+        day = start.strftime("%Y-%m-%d")
+        hours[day] = {"open": hhmm(start), "yahoo_close": hhmm(end), "offset": off}
+    return hours
+
+
+def infer_hours_from_bars(market, day, bars):
+    """tradingPeriods가 없을 때, 조기 마감 뒤 거래량 0 봉이 이어지는지로 마감을 추정한다."""
+    m = MARKET_META[market]
+    if not bars:
+        return None
+    last_vol = None
+    zero_after = 0
+    vol_after_default_early = 0
+    # 미국 대표 조기 마감 13:00. 그 이후 실제 거래가 거의 없고 0거래량 봉만 있으면 조기 마감.
+    early_close = "13:00" if market == "US" else None
+    if not early_close:
+        return None
+    for b in bars:
+        t = to_local(b[0], day["offset"])
+        hm = hhmm(t)
+        vol = b[5] if len(b) > 5 else 0
+        if m["open"] <= hm < m["close"] and vol > 0:
+            last_vol = hm
+        if hm >= early_close and hm < m["close"]:
+            if vol > 0:
+                vol_after_default_early += vol
+            else:
+                zero_after += 1
+    if last_vol and last_vol <= add_minutes(early_close, -5) and zero_after >= 6 and vol_after_default_early == 0:
+        return {"yahoo_close": early_close, "open": m["open"]}
+    return None
+
+
+def resolve_hours(market, day_key, day, meta_hours=None):
+    """정규장 시각. 한국 야후 종료 15:00은 연속매매 종료이지 조기 마감이 아니다."""
+    base = default_hours(market)
+    info = (meta_hours or {}).get(day_key) if meta_hours else None
+    if not info:
+        info = infer_hours_from_bars(market, day, day.get("bars") or [])
+    if not info:
+        return base
+    yahoo_close = info.get("yahoo_close") or info.get("close")
+    yahoo_open = info.get("open") or base["open"]
+    if market == "US" and yahoo_close and yahoo_close < base["close"]:
+        return {
+            "open": yahoo_open if yahoo_open else base["open"],
+            "close": yahoo_close,
+            "last_bar": add_minutes(yahoo_close, -5),
+            "early": True,
+        }
+    # 한국: 야후 정규장 종료가 평소 15:00보다 이를 때만 조기 마감으로 본다.
+    if market == "KR" and yahoo_close and yahoo_close < "15:00":
+        return {
+            "open": yahoo_open if yahoo_open else base["open"],
+            "close": yahoo_close,
+            "last_bar": add_minutes(yahoo_close, -5),
+            "early": True,
+        }
+    if yahoo_open and yahoo_open != base["open"] and market == "KR":
+        # 수능일처럼 늦게 여는 날은 시작 시각만 반영하고 마감은 공식 값을 유지한다.
+        base = dict(base)
+        base["open"] = yahoo_open
+    return base
+
+
+def session_close_epoch(day_key, hours, offset_min):
+    close_local = datetime.strptime(day_key + " " + hours["close"], "%Y-%m-%d %H:%M")
+    return int((close_local - datetime(1970, 1, 1)).total_seconds()) - offset_min * 60
+
+
+def session_has_closed(day_key, hours, offset_min, now_ts=None):
+    now_ts = time.time() if now_ts is None else now_ts
+    return now_ts >= session_close_epoch(day_key, hours, offset_min)
+
+
+def trim_early_close_bars(market, day, bars, hours):
+    """조기 마감 뒤 거래량 0 봉은 정규장 연장처럼 보이므로 넣지 않는다. 실제 애프터 체결은 유지."""
+    if not hours.get("early"):
+        return bars
+    close_sec = hms(hours["close"])
+    out = []
+    for b in bars:
+        t = to_local(b[0], day["offset"])
+        sec = t.hour * 3600 + t.minute * 60
+        vol = b[5] if len(b) > 5 else 0
+        if sec >= close_sec and vol <= 0:
+            continue
+        out.append(b)
+    return out
+
+
+def expected_regular_bars(hours):
+    return (hms(hours["last_bar"]) - hms(hours["open"])) // 300 + 1
+
+
+def min_regular_bars(market, hours):
+    normal = default_hours(market)
+    normal_need = 70 if market == "KR" else 76
+    normal_expected = expected_regular_bars(normal)
+    exp = expected_regular_bars(hours)
+    if exp >= normal_expected or not hours.get("early"):
+        return normal_need
+    return max(2, int(normal_need * exp / float(normal_expected)))
+
+
+def regular_bars(market, day, bars, hours=None):
+    """확장장 봉 중 정규장 시간대(현지 시각 기준 open~close)에 속한 봉만 고른다."""
+    h = hours or day.get("hours") or default_hours(market)
+    o, c = hms(h["open"]), hms(h["close"])
     out = []
     for b in bars:
         t = to_local(b[0], day["offset"])
@@ -328,33 +486,29 @@ def regular_bars(market, day, bars):
     return out
 
 
-def hms(txt):
-    p = txt.split(":")
-    return int(p[0]) * 3600 + int(p[1]) * 60
-
-
-def session_complete(market, day, bars):
+def session_complete(market, day, bars, hours=None, day_key=None, now_ts=None):
     """정규장 시작 봉과 마지막 봉이 모두 있고 봉 수가 충분한지(확장장 봉은 세지 않는다)"""
-    m = MARKET_META[market]
+    h = hours or day.get("hours") or default_hours(market)
     if not bars:
         return False, "empty"
-    bars = regular_bars(market, day, bars)
+    if day_key and not session_has_closed(day_key, h, day["offset"], now_ts=now_ts):
+        return False, "in progress (close %s)" % h["close"]
+    bars = regular_bars(market, day, bars, h)
     if not bars:
         return False, "no regular bars"
     first = hhmm(to_local(bars[0][0], day["offset"]))
     last = hhmm(to_local(bars[-1][0], day["offset"]))
-    if first != m["open"]:
+    if first != h["open"]:
         return False, "open gap (first bar %s)" % first
     # 마지막 봉: 시장별 기대 라벨보다 10분 이상 이르면 장중(미완료)
-    exp = m["last_bar"].split(":")
+    exp = h["last_bar"].split(":")
     lb = last.split(":")
     lag = (int(lb[0]) * 60 + int(lb[1])) - (int(exp[0]) * 60 + int(exp[1]))
     if lag < -10:
         return False, "incomplete (last bar %s)" % last
-    # 봉 수 검증 (정규장 전체 대비 90% 이상)
-    need = 70 if market == "KR" else 76
+    need = min_regular_bars(market, h)
     if len(bars) < need:
-        return False, "too few bars (%d)" % len(bars)
+        return False, "too few bars (%d < %d)" % (len(bars), need)
     return True, "ok"
 
 
@@ -373,21 +527,25 @@ def one_symbol(item):
         notes.append("%s(%s) 일봉 조회 실패 — 시초가·종가 기준은 첫/마지막 봉 사용" % (name, ticker))
         print("[warn] daily %s failed: %s" % (ticker, e), file=sys.stderr)
 
+    meta_hours = trading_hours_by_day(meta, market)
     for day, info in days.items():
-        ok, why = session_complete(market, info, info["bars"])
+        hours = resolve_hours(market, day, info, meta_hours)
+        info["hours"] = hours
+        info["bars"] = trim_early_close_bars(market, info, info["bars"], hours)
+        ok, why = session_complete(market, info, info["bars"], hours, day_key=day)
         if not ok:
             continue
-        reg = regular_bars(market, info, info["bars"])
+        reg = regular_bars(market, info, info["bars"], hours)
         dayrow = daily.get(day)
         if dayrow is None:
-            # 야후 일봉이 아직 게시되지 않은 날 → 같은 날 실제 5분봉으로 시가·고가·저가·종가 구성
-            bars = info["bars"]
+            # 야후 일봉이 아직 게시되지 않은 날 → 같은 날 실제 정규장 5분봉으로 시가·고가·저가·종가 구성
+            src = reg or info["bars"]
             dayrow = {
-                "open": bars[0][1],
-                "high": max(b[2] for b in bars),
-                "low": min(b[3] for b in bars),
-                "close": bars[-1][4],
-                "volume": sum(b[5] for b in bars),
+                "open": src[0][1],
+                "high": max(b[2] for b in src),
+                "low": min(b[3] for b in src),
+                "close": src[-1][4],
+                "volume": sum(b[5] for b in src),
                 "fromBars": True,
             }
             notes.append("%s %s 일봉 미게시 → 5분봉으로 시가·종가 구성" % (ticker, day))
@@ -404,7 +562,7 @@ def one_symbol(item):
             "reg": [reg[0][0], reg[-1][0] + 300],   # 이 종목의 정규장 봉 구간(에폭 초)
             "day": dayrow,
         }
-        rows.append((market, day, info["offset"], row))
+        rows.append((market, day, info["offset"], row, hours))
     return rows, notes
 
 
@@ -418,9 +576,13 @@ def build(keep):
 
     for rows, n in results:
         notes.extend(n)
-        for market, day, offset, row in rows:
-            bucket = by_market[market].setdefault(day, {"offset": offset, "symbols": []})
+        for market, day, offset, row, hours in rows:
+            bucket = by_market[market].setdefault(day, {"offset": offset, "symbols": [], "hours": hours})
             bucket["symbols"].append(row)
+            # 같은 날 종목들의 마감 시각이 다르면 더 이른 공식 마감을 쓴다.
+            prev = bucket.get("hours") or hours
+            if hours.get("early") and (not prev.get("early") or hours["close"] < prev["close"]):
+                bucket["hours"] = hours
 
     sessions = []
     for market in ("KR", "US"):
@@ -428,10 +590,13 @@ def build(keep):
         days = sorted(by_market[market].keys(), reverse=True)[:keep]
         for day in sorted(days):
             info = by_market[market][day]
+            hours = info.get("hours") or default_hours(market)
             syms = sorted(info["symbols"], key=lambda s: s["name"])
             if len(syms) < 2:
                 notes.append("%s %s: 유효 종목 부족(%d)으로 제외" % (market, day, len(syms)))
                 continue
+            if hours.get("early"):
+                notes.append("%s %s: 조기 마감 %s, 유효 종목 %d" % (market, day, hours["close"], len(syms)))
             rate = 1.0
             if m["currency"] != "KRW":
                 rate = fx.get(day)
@@ -452,8 +617,8 @@ def build(keep):
                 "date": day,
                 "tz": m["tz"],
                 "tzOffset": info["offset"],
-                "open": m["open"],
-                "close": m["close"],
+                "open": hours["open"],
+                "close": hours["close"],
                 "currency": m["currency"],
                 "fx": round(float(rate), 4),
                 "extended": True,
@@ -506,8 +671,8 @@ def main():
         f.write("\n")
     os.replace(tmp, args.out)
     for s in data["sessions"]:
-        print("%-12s %s  종목 %d  봉 %d~%d" % (
-            s["id"], s["currency"], len(s["symbols"]),
+        print("%-12s %s  종목 %d  마감 %s  봉 %d~%d" % (
+            s["id"], s["currency"], len(s["symbols"]), s["close"],
             min(len(x["bars"]) for x in s["symbols"]), max(len(x["bars"]) for x in s["symbols"])))
     print("wrote %s (%.1f KB)" % (args.out, os.path.getsize(args.out) / 1024))
     for n in data["notes"][:40]:

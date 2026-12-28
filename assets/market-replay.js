@@ -84,6 +84,15 @@
   }
   function marketName(m) { return m === 'KR' ? '한국장' : '미국장'; }
   function marketFlag(m) { return m === 'KR' ? '🇰🇷' : '🇺🇸'; }
+  function normalClose(market) { return market === 'US' ? '16:00' : '15:30'; }
+  function isEarlyClose(ss) {
+    return !!(ss && ss.close && ss.close !== normalClose(ss.market));
+  }
+  function closeLabel(ss) {
+    var kst = hmText(ss.regEnd);
+    if (!isEarlyClose(ss)) return kst + ' 마감';
+    return kst + ' 조기 마감 (' + ss.close + (ss.market === 'US' ? ' ET' : ' KST') + ')';
+  }
 
   function css(name) { return K.cssVar(name) || '#888'; }
   function toast(msg) {
@@ -376,10 +385,10 @@
   }
   /** 지금(KST) 두 시장이 각각 어느 단계인지 */
   function phaseOf(ss, now) {
-    if (now >= ss.regStart && now < ss.regEnd) return { k: 'reg', t: '정규장' };
+    if (now >= ss.regStart && now < ss.regEnd) return { k: 'reg', t: isEarlyClose(ss) ? '정규장(조기 마감)' : '정규장' };
     if (now >= ss.extStart && now < ss.regStart) return { k: 'pre', t: ss.market === 'US' ? '프리마켓' : '장전' };
     if (now >= ss.regEnd && now < ss.extEnd) return { k: 'post', t: '애프터마켓' };
-    return { k: 'off', t: '휴장' };
+    return { k: 'off', t: isEarlyClose(ss) ? '조기 마감' : '휴장' };
   }
   /** 그 종목을 지금 매매할 수 있는가 + 안 되는 이유 */
   function tradeState(e, now) {
@@ -421,7 +430,7 @@
       return '<div class="mr-dayrow ' + ss.market.toLowerCase() + '">' +
         '<span class="fl">' + marketFlag(ss.market) + '</span>' +
         '<div><b>' + marketName(ss.market) + ' ' + shortDate(ss.date) + '(' + weekday(ss.date) + ')</b>' +
-        '<span>' + pre + hmText(ss.regStart) + ' 정규장 시작 · ' + hmText(ss.regEnd) + ' 마감' + post + '</span></div>' +
+        '<span>' + pre + hmText(ss.regStart) + ' 정규장 시작 · ' + closeLabel(ss) + post + '</span></div>' +
         '<em>' + ss.symbols.length + '종목</em></div>';
     }).join('');
     return '<div class="mr-dayhead"><b>국장·미장 통합장</b>' +
